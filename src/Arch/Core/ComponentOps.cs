@@ -71,6 +71,11 @@ internal abstract class ComponentOps
     }
 
     /// <summary>
+    ///     Whether the components hold references, which have to be cleared so they do not keep objects alive.
+    /// </summary>
+    internal abstract bool ContainsReferences { get; }
+
+    /// <summary>
     ///     Creates a component array.
     /// </summary>
     /// <param name="capacity">Its length.</param>
@@ -118,6 +123,11 @@ internal sealed class ComponentOps<T> : ComponentOps
         get { return typeof(T); }
     }
 
+    internal override bool ContainsReferences
+    {
+        get { return RuntimeHelpers.IsReferenceOrContainsReferences<T>(); }
+    }
+
     internal override Array Create(int capacity)
     {
         return capacity == 0 ? Array.Empty<T>() : new T[capacity];
@@ -141,7 +151,7 @@ internal sealed class ComponentOps<T> : ComponentOps
 
     internal override void Clear(Array array, int index, int length)
     {
-        if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
+        if (ContainsReferences)
         {
             Array.Clear(array, index, length);
         }
@@ -174,6 +184,11 @@ internal sealed class UntypedComponentOps : ComponentOps
     internal override Type ElementType
     {
         get { return _type; }
+    }
+
+    internal override bool ContainsReferences
+    {
+        get { return true; }
     }
 
     internal override Array Create(int capacity)

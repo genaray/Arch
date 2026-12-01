@@ -15,7 +15,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1>(ref slot);
         }
         
@@ -24,7 +24,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2>(ref slot);
         }
         
@@ -33,7 +33,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3>(ref slot);
         }
         
@@ -42,7 +42,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4>(ref slot);
         }
         
@@ -51,7 +51,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5>(ref slot);
         }
         
@@ -60,7 +60,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6>(ref slot);
         }
         
@@ -69,7 +69,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7>(ref slot);
         }
         
@@ -78,7 +78,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8>(ref slot);
         }
         
@@ -87,7 +87,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(ref slot);
         }
         
@@ -96,7 +96,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(ref slot);
         }
         
@@ -105,7 +105,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(ref slot);
         }
         
@@ -114,7 +114,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(ref slot);
         }
         
@@ -123,7 +123,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(ref slot);
         }
         
@@ -132,7 +132,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(ref slot);
         }
         
@@ -141,7 +141,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(ref slot);
         }
         
@@ -150,7 +150,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(ref slot);
         }
         
@@ -159,7 +159,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(ref slot);
         }
         
@@ -168,7 +168,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(ref slot);
         }
         
@@ -177,7 +177,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(ref slot);
         }
         
@@ -186,7 +186,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(ref slot);
         }
         
@@ -195,7 +195,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(ref slot);
         }
         
@@ -204,7 +204,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(ref slot);
         }
         
@@ -213,7 +213,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23>(ref slot);
         }
         
@@ -222,7 +222,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24>(ref slot);
         }
             }

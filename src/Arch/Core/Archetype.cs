@@ -118,13 +118,34 @@ public record struct Slot
 ///     The <see cref="Archetypes"/> struct
 ///     Contains a list of archetypes and a <see cref="Version"/> that changes on any mutation other than an append.
 ///     This means that others can test only the archetypes appended since they last looked.
+///     It also gives each <see cref="Archetype"/> a stable <see cref="Archetype.Id"/>, which unlike its index in the list does not change when others are removed or replaced.
 /// </summary>
 public class Archetypes : IDisposable
 {
     /// <summary>
+    ///     The <see cref="Archetype.Id"/> of an <see cref="Archetype"/> that is not part of any <see cref="Archetypes"/>.
+    /// </summary>
+    internal const int InvalidId = -1;
+
+    /// <summary>
     ///     The cached hashcode.
     /// </summary>
     private int _hashCode;
+
+    /// <summary>
+    ///     All <see cref="Archetype"/>s at the index of their <see cref="Archetype.Id"/>, free ids are null.
+    /// </summary>
+    private Archetype?[] _archetypesById;
+
+    /// <summary>
+    ///     The amount of ids that were handed out so far, free ones included.
+    /// </summary>
+    private int _idCount;
+
+    /// <summary>
+    ///     The ids of removed <see cref="Archetype"/>s, which are reused by the next added ones.
+    /// </summary>
+    private readonly Stack<int> _freeIds = new();
 
     /// <summary>
     ///     Creates a new <see cref="Archetype"/> instance.
@@ -133,6 +154,7 @@ public class Archetypes : IDisposable
     public Archetypes(int capacity)
     {
         Items = new NetStandardList<Archetype>(capacity);
+        _archetypesById = new Archetype?[Math.Max(capacity, 1)];
         _hashCode = -1;
     }
 
@@ -158,23 +180,39 @@ public class Archetypes : IDisposable
     internal int Version { get; private set; }
 
     /// <summary>
-    ///     Adds a new <see cref="Archetype"/> to the list and invalidates the <see cref="_hashCode"/>.
+    ///     Adds a new <see cref="Archetype"/> to the list, gives it an <see cref="Archetype.Id"/> and invalidates the <see cref="_hashCode"/>.
     /// </summary>
     /// <param name="archetype">The new <see cref="Archetype"/>.</param>
     public void Add(Archetype archetype)
     {
+        archetype.Id = AcquireId(archetype);
         Items.Add(archetype);
         _hashCode = -1;
     }
 
     /// <summary>
-    ///     Removed an existing <see cref="Archetype"/> from the list and invalidates the <see cref="_hashCode"/>.
+    ///     Removed an existing <see cref="Archetype"/> from the list, releases its <see cref="Archetype.Id"/> and invalidates the <see cref="_hashCode"/>.
     /// </summary>
     /// <param name="archetype">The new <see cref="Archetype"/>.</param>
     public void Remove(Archetype archetype)
     {
-        Items.Remove(archetype);
+        if (Items.Remove(archetype))
+        {
+            ReleaseId(archetype);
+        }
+
         OnChanged();
+    }
+
+    /// <summary>
+    ///     Returns the <see cref="Archetype"/> with the given <see cref="Archetype.Id"/>.
+    /// </summary>
+    /// <param name="id">The <see cref="Archetype.Id"/>.</param>
+    /// <returns>The <see cref="Archetype"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public Archetype GetById(int id)
+    {
+        return _archetypesById[id]!;
     }
 
     /// <summary>
@@ -249,6 +287,9 @@ public class Archetypes : IDisposable
     public void Clear()
     {
         Items.Clear();
+        Array.Clear(_archetypesById, 0, _idCount);
+        _freeIds.Clear();
+        _idCount = 0;
         OnChanged();
     }
 
@@ -257,8 +298,38 @@ public class Archetypes : IDisposable
     /// </summary>
     public void Dispose()
     {
-        Items.Clear();
-        OnChanged();
+        Clear();
+    }
+
+    /// <summary>
+    ///     Returns an <see cref="Archetype.Id"/> for an <see cref="Archetype"/>, a released one if there is any.
+    /// </summary>
+    /// <param name="archetype">The <see cref="Archetype"/> that gets the id.</param>
+    /// <returns>The id.</returns>
+    private int AcquireId(Archetype archetype)
+    {
+        if (!_freeIds.TryPop(out var id))
+        {
+            id = _idCount++;
+            if (id == _archetypesById.Length)
+            {
+                Array.Resize(ref _archetypesById, id * 2);
+            }
+        }
+
+        _archetypesById[id] = archetype;
+        return id;
+    }
+
+    /// <summary>
+    ///     Releases the <see cref="Archetype.Id"/> of an <see cref="Archetype"/> so another one can use it.
+    /// </summary>
+    /// <param name="archetype">The <see cref="Archetype"/> that gives up its id.</param>
+    private void ReleaseId(Archetype archetype)
+    {
+        _archetypesById[archetype.Id] = null;
+        _freeIds.Push(archetype.Id);
+        archetype.Id = InvalidId;
     }
 
     private void OnChanged()
@@ -328,6 +399,12 @@ public sealed partial class Archetype
     ///     The number of entities that are stored per <see cref="Chunk"/>.
     /// </summary>
     public int EntitiesPerChunk { get; }
+
+    /// <summary>
+    ///     The id of this <see cref="Archetype"/> in the <see cref="Archetypes"/> of its <see cref="World"/>, which <see cref="EntityData"/> stores instead of a reference.
+    ///     Unlike its index in the <see cref="Archetypes"/> it does not change as long as the <see cref="Archetype"/> is part of them.
+    /// </summary>
+    public int Id { get; internal set; } = Archetypes.InvalidId;
 
     /// <summary>
     ///     The component types that the <see cref="Arch.Core.Entity"/>'s stored here have.

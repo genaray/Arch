@@ -23,7 +23,7 @@ namespace Arch.Core
         {
             ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
             var slot = entitySlot.Slot;
-            var archetype = entitySlot.Archetype;
+            var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
             return archetype.Get<<#= generics #>>(ref slot);
         }
         <#

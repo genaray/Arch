@@ -175,7 +175,7 @@ internal sealed class CommandPlayer : IDisposable
     private void CopyValue(in Command command, Entity entity)
     {
         var data = _world.EntityInfo.GetEntityData(entity.Id);
-        ref readonly var chunk = ref data.Archetype.GetChunk(data.Slot.ChunkIndex);
+        ref readonly var chunk = ref _world.Archetypes.GetById(data.ArchetypeId).GetChunk(data.Slot.ChunkIndex);
 
         var values = _stream.GetValues(command.Type);
         values.Ops.Copy(values.Items, command.ValueIndex, chunk.GetArray(command.Type), data.Slot.Index);

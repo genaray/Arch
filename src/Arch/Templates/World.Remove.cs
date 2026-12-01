@@ -14,7 +14,7 @@ public partial class World
     public void Remove<T0, T1>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1>.Signature, oldArchetype);
 
@@ -29,7 +29,7 @@ public partial class World
     public void Remove<T0, T1, T2>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2>.Signature, oldArchetype);
 
@@ -45,7 +45,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3>.Signature, oldArchetype);
 
@@ -62,7 +62,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4>.Signature, oldArchetype);
 
@@ -80,7 +80,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5>.Signature, oldArchetype);
 
@@ -99,7 +99,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6>.Signature, oldArchetype);
 
@@ -119,7 +119,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7>.Signature, oldArchetype);
 
@@ -140,7 +140,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8>.Signature, oldArchetype);
 
@@ -162,7 +162,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>.Signature, oldArchetype);
 
@@ -185,7 +185,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>.Signature, oldArchetype);
 
@@ -209,7 +209,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>.Signature, oldArchetype);
 
@@ -234,7 +234,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>.Signature, oldArchetype);
 
@@ -260,7 +260,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>.Signature, oldArchetype);
 
@@ -287,7 +287,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>.Signature, oldArchetype);
 
@@ -315,7 +315,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>.Signature, oldArchetype);
 
@@ -344,7 +344,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>.Signature, oldArchetype);
 
@@ -374,7 +374,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>.Signature, oldArchetype);
 
@@ -405,7 +405,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>.Signature, oldArchetype);
 
@@ -437,7 +437,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>.Signature, oldArchetype);
 
@@ -470,7 +470,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>.Signature, oldArchetype);
 
@@ -504,7 +504,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>.Signature, oldArchetype);
 
@@ -539,7 +539,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>.Signature, oldArchetype);
 
@@ -575,7 +575,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23>.Signature, oldArchetype);
 
@@ -612,7 +612,7 @@ public partial class World
     public void Remove<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24>.Signature, oldArchetype);
 
