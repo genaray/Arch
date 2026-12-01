@@ -372,11 +372,26 @@ public partial struct Chunk
 
     /// <summary>
     ///     Cleares this <see cref="Chunk"/>, an efficient method to delete all <see cref="Arch.Core.Entity"/>s.
-    ///     Does not dispose any resources nor modifies its <see cref="Capacity"/>.
+    ///     Releases the references held by their components, but does not dispose any resources nor modifies its <see cref="Capacity"/>.
     /// </summary>
     public void Clear()
     {
+        ClearComponents(0, Count);
         Count = 0;
+    }
+
+    /// <summary>
+    ///     Clears the components of a range of <see cref="Arch.Core.Entity"/>s, so they do not keep references alive.
+    ///     Does not modify the <see cref="Count"/>.
+    /// </summary>
+    /// <param name="index">The index of the first <see cref="Arch.Core.Entity"/>.</param>
+    /// <param name="length">The amount of <see cref="Arch.Core.Entity"/>s.</param>
+    internal void ClearComponents(int index, int length)
+    {
+        for (var i = 0; i < Components.Length; i++)
+        {
+            _ops[i].Clear(Components[i], index, length);
+        }
     }
 
     /// <summary>

@@ -571,6 +571,7 @@ public partial class Query : IEquatable<Query>
     private readonly BitSet _exclusive;
 
     private readonly bool _isExclusive;
+    private readonly bool _hasAny;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="Query"/> struct.
@@ -602,6 +603,7 @@ public partial class Query : IEquatable<Query>
             _isExclusive = true;
         }
 
+        _hasAny = description.Any.Count != 0;
         _queryDescription = description;
     }
 
@@ -628,7 +630,7 @@ public partial class Query : IEquatable<Query>
     /// <returns>True if it matches, otherwise false.</returns>
     public bool Matches(BitSet bitset)
     {
-        return _isExclusive ? _exclusive.Exclusive(bitset) : _all.All(bitset) && _any.Any(bitset) && _none.None(bitset);
+        return _isExclusive ? _exclusive.Exclusive(bitset) : _all.All(bitset) && (!_hasAny || _any.Any(bitset)) && _none.None(bitset);
     }
 
     /// <summary>

@@ -89,6 +89,11 @@ internal abstract class ComponentOps
     internal abstract void Move(Array source, int sourceIndex, Array destination, int destinationIndex);
 
     /// <summary>
+    ///     Clears a range of components if they hold references, so they do not keep them alive.
+    /// </summary>
+    internal abstract void Clear(Array array, int index, int length);
+
+    /// <summary>
     ///     Returns one component as an <see cref="object"/>, instead of <see cref="Array.GetValue(int)"/>.
     /// </summary>
     internal abstract object? GetBoxed(Array array, int index);
@@ -131,6 +136,14 @@ internal sealed class ComponentOps<T> : ComponentOps
         if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
             item = default!;
+        }
+    }
+
+    internal override void Clear(Array array, int index, int length)
+    {
+        if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
+        {
+            Array.Clear(array, index, length);
         }
     }
 
@@ -177,6 +190,11 @@ internal sealed class UntypedComponentOps : ComponentOps
     {
         Array.Copy(source, sourceIndex, destination, destinationIndex, 1);
         Array.Clear(source, sourceIndex, 1);
+    }
+
+    internal override void Clear(Array array, int index, int length)
+    {
+        Array.Clear(array, index, length);
     }
 
     internal override object? GetBoxed(Array array, int index)

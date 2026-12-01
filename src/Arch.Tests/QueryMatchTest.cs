@@ -63,19 +63,48 @@ public sealed class QueryMatchTest
         }
     }
 
+    private static bool Expected(QueryDescription description, Archetype archetype)
+    {
+        var components = archetype.Signature.Components.ToArray();
+        var all = description.All.Components.ToArray();
+        var any = description.Any.Components.ToArray();
+        var none = description.None.Components.ToArray();
+        var exclusive = description.Exclusive.Components.ToArray();
+
+        if (exclusive.Length != 0)
+        {
+            return exclusive.Length == components.Length && exclusive.All(components.Contains);
+        }
+
+        return all.All(components.Contains) && (any.Length == 0 || any.Any(components.Contains)) && !none.Any(components.Contains);
+    }
+
     private void AssertMatches()
     {
-        foreach (var query in _queries)
+        for (var index = 0; index < _queries.Length; index++)
         {
             var matched = new List<Archetype>();
-            foreach (var archetype in query.GetArchetypeIterator())
+            foreach (var archetype in _queries[index].GetArchetypeIterator())
             {
                 matched.Add(archetype);
             }
 
-            var expected = _world.Archetypes.AsSpan().ToArray().Where(archetype => archetype.EntityCount > 0 && query.Matches(archetype.BitSet));
+            var description = _descriptions[index];
+            var expected = _world.Archetypes.AsSpan().ToArray().Where(archetype => archetype.EntityCount > 0 && Expected(description, archetype));
             That(matched, Is.EquivalentTo(expected));
         }
+    }
+
+    [Test]
+    public void AnyOfFirstRegisteredComponent()
+    {
+        var first = ComponentRegistry.Types[0]!;
+        var other = new ComponentType[] { typeof(Transform), typeof(Rotation) }.First(type => type.Id != 0);
+        var entity = _world.Create(other);
+
+        var query = _world.Query(new QueryDescription(any: [first]));
+
+        That(query.Matches(_world.GetArchetype(entity).BitSet), Is.False);
     }
 
     [Test]

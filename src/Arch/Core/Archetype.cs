@@ -942,6 +942,7 @@ public sealed partial class Archetype
                 amountLeft -= amountToCopy;
                 if (clearSource)
                 {
+                    sourceChunk.ClearComponents(amountCopied, amountToCopy);
                     sourceChunk.Count -= amountToCopy;
                 }
                 
