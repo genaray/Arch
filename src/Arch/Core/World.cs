@@ -258,7 +258,7 @@ public partial class World : IDisposable
     internal Stack<RecycledEntity> RecycledIds {  get; set; }
 
     /// <summary>
-    ///     The <see cref="Archetype"/> that <see cref="GetOrCreate"/> found or created last, which saves the search when the next one has the same <see cref="Signature"/>.
+    ///     The <see cref="Archetype"/> that <see cref="GetOrCreate"/> or <see cref="TryGetArchetype(in Signature, out Archetype)"/> found or created last, which saves the search when the next one has the same <see cref="Signature"/>.
     /// </summary>
     private Archetype? _lastFoundArchetype;
 
@@ -686,16 +686,8 @@ public partial class World
     /// <returns>An existing or new <see cref="Archetype"/>.</returns>
     internal Archetype GetOrCreate(in Signature signature)
     {
-        // Creating many entities of the same structure asks for the same archetype again and again.
-        var last = _lastFoundArchetype;
-        if (last is not null && ReferenceEquals(last.Signature.ComponentsArray, signature.ComponentsArray))
-        {
-            return last;
-        }
-
         if (TryGetArchetype(signature, out var archetype))
         {
-            _lastFoundArchetype = archetype;
             return archetype;
         }
 
@@ -757,14 +749,22 @@ public partial class World
     /// <param name="signature">Its <see cref="Signature"/>.</param>
     /// <param name="archetype">The found <see cref="Archetype"/>.</param>
     /// <returns>True if found, otherwise false.</returns>
-    [Pure]
     public bool TryGetArchetype(in Signature signature, [MaybeNullWhen(false)] out Archetype archetype)
     {
+        // Creating many entities of the same structure asks for the same archetype again and again.
+        var last = _lastFoundArchetype;
+        if (last is not null && ReferenceEquals(last.Signature.ComponentsArray, signature.ComponentsArray))
+        {
+            archetype = last;
+            return true;
+        }
+
         GroupToArchetype.TryGetValue(signature.GetHashCode(), out var candidate);
         while (candidate != null)
         {
             if (candidate.Signature.Equals(signature))
             {
+                _lastFoundArchetype = candidate;
                 archetype = candidate;
                 return true;
             }
