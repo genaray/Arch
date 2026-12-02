@@ -23,6 +23,10 @@ on:
         description: 'Publish to nuget? (yes/no)'
         required: true
         default: 'no'
+      run_comparison:
+        description: 'Run the comparison with other ECS libraries? (yes/no)'
+        required: false
+        default: 'no'
       
 jobs:
 
@@ -153,6 +157,63 @@ jobs:
       with:
         name: benchmark-results
         path: benchmark-results/results/
+
+  # Comparison with DefaultEcs, Friflo.Engine.ECS, Frent and Svelto.ECS (a report only, it never fails the build)
+  # Optional, since it takes long: run it manually with run_comparison "yes" or label a pull request with "benchmark-comparison"
+  benchmark-comparison:
+    name: Benchmark Arch against other ECS
+    needs: build
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.run_comparison == 'yes') || contains(github.event.pull_request.labels.*.name, 'benchmark-comparison')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+      DOTNET_NOLOGO: true
+
+    steps:
+    - uses: actions/checkout@v4
+
+    # Arch also targets net10.0, which a build of it needs
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: |
+          8.0.x
+          10.0.x
+        cache: true
+        cache-dependency-path: '**/*.csproj'
+
+    # One process per benchmark, since the benchmarks of some libraries leave threads behind that disturb the next ones
+    - name: Run benchmarks
+      run: |
+        dotnet run --project src/Arch.Benchmarks.Comparison/Arch.Benchmarks.Comparison.csproj --configuration Release -- \
+          --job short --exporters github json --artifacts comparison-results
+
+    # Memory and the duration of single creates are no BenchmarkDotNet benchmarks, they print markdown tables
+    - name: Run the memory and latency measurements
+      run: |
+        dotnet run --project src/Arch.Benchmarks.Comparison/Arch.Benchmarks.Comparison.csproj --configuration Release --no-build -- memory | tee comparison-memory.md
+        dotnet run --project src/Arch.Benchmarks.Comparison/Arch.Benchmarks.Comparison.csproj --configuration Release --no-build -- latency | tee comparison-latency.md
+
+    # Show all tables in the summary of this run
+    - name: Show the results
+      run: |
+        for report in comparison-results/results/*-report-github.md; do
+          echo "### $(basename "$report" -report-github.md)"
+          cat "$report"
+          echo
+        done >> "$GITHUB_STEP_SUMMARY"
+        { echo "### Memory"; cat comparison-memory.md; echo; echo "### Latency"; cat comparison-latency.md; } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload comparison results
+      uses: actions/upload-artifact@v4
+      with:
+        name: comparison-results
+        path: |
+          comparison-results/results/
+          comparison-memory.md
+          comparison-latency.md
 
   # Packing nugets
   pack:

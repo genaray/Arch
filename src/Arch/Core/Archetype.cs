@@ -561,7 +561,20 @@ public sealed partial class Archetype
     /// <param name="chunk">The chunk in which the <see cref="Entity"/> was created in.</param>
     /// <param name="slot">The <see cref="Slot"/> in which it was deposited.</param>
     /// <returns>The amount of newly allocated entities in <see cref="Chunk"/>s.</returns>
-    internal int Add(Entity entity, out Chunk chunk, out Slot slot)  // TODO: Store chunk reference in slot?
+    internal int Add(Entity entity, out Chunk chunk, out Slot slot)
+    {
+        var createdChunk = Add(entity, out slot);
+        chunk = GetChunk(slot.ChunkIndex);
+        return createdChunk;
+    }
+
+    /// <summary>
+    ///     Adds an <see cref="Arch.Core.Entity"/> like <see cref="Add(Entity, out Chunk, out Slot)"/>, for callers that do not need the <see cref="Chunk"/>, since returning it copies the struct.
+    /// </summary>
+    /// <param name="entity">The <see cref="Arch.Core.Entity"/> that is added.</param>
+    /// <param name="slot">The <see cref="Slot"/> in which it was deposited.</param>
+    /// <returns>The amount of newly allocated entities in <see cref="Chunk"/>s.</returns>
+    internal int Add(Entity entity, out Slot slot)
     {
         EntityCount++;
 
@@ -573,8 +586,6 @@ public sealed partial class Archetype
         if (currentChunk.IsEmpty)
         {
             slot = new Slot(currentChunk.Add(entity), count);
-            chunk = currentChunk;
-
             return 0;
         }
 
@@ -585,16 +596,13 @@ public sealed partial class Archetype
             currentChunk = ref GetChunk(count);
 
             slot = new Slot(currentChunk.Add(entity), count);
-            chunk = currentChunk;
             Count = count;
-
             return 0;
         }
 
         // No more free allocated chunks? Create new chunk
         ref var newChunk = ref AddChunk();
         slot = new Slot(newChunk.Add(entity), count);
-        chunk = newChunk;
         Count = count;
 
         return EntitiesPerChunk;

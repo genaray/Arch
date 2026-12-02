@@ -258,6 +258,11 @@ public partial class World : IDisposable
     internal Stack<RecycledEntity> RecycledIds {  get; set; }
 
     /// <summary>
+    ///     The <see cref="Archetype"/> that <see cref="GetOrCreate"/> found or created last, which saves the search when the next one has the same <see cref="Signature"/>.
+    /// </summary>
+    private Archetype? _lastFoundArchetype;
+
+    /// <summary>
     ///     A cache to map <see cref="QueryDescription"/> to their <see cref="Core.Query"/>, to avoid allocs.
     /// </summary>
     internal Dictionary<QueryDescription, Query> QueryCache {  get; set; }
@@ -333,7 +338,7 @@ public partial class World : IDisposable
 
         // Add to archetype & mapping
         var archetype = GetOrCreate(in types);
-        var allocatedEntities = archetype.Add(entity, out _, out var slot);
+        var allocatedEntities = archetype.Add(entity, out var slot);
 
         // Resize map & Array to fit all potential new entities
         Capacity += allocatedEntities;
@@ -372,7 +377,7 @@ public partial class World : IDisposable
 
         // Copy entity to other archetype
         var slot = data.Slot;
-        var allocatedEntities = destination.Add(entity, out _, out destinationSlot);
+        var allocatedEntities = destination.Add(entity, out destinationSlot);
         if (transition is null)
         {
             Archetype.CopyComponents(source, ref slot, destination, ref destinationSlot);
@@ -559,6 +564,7 @@ public partial class World : IDisposable
         Size = 0;
 
         // Clear
+        _lastFoundArchetype = null;
         RecycledIds.Clear();
         JobHandles.Clear();
         GroupToArchetype.Clear();
@@ -680,13 +686,22 @@ public partial class World
     /// <returns>An existing or new <see cref="Archetype"/>.</returns>
     internal Archetype GetOrCreate(in Signature signature)
     {
+        // Creating many entities of the same structure asks for the same archetype again and again.
+        var last = _lastFoundArchetype;
+        if (last is not null && ReferenceEquals(last.Signature.ComponentsArray, signature.ComponentsArray))
+        {
+            return last;
+        }
+
         if (TryGetArchetype(signature, out var archetype))
         {
+            _lastFoundArchetype = archetype;
             return archetype;
         }
 
         // Create archetype
         archetype = new Archetype(signature, BaseChunkSize, BaseChunkEntityCount);
+        _lastFoundArchetype = archetype;
 
         AddToHashGroup(signature.GetHashCode(), archetype);
         Archetypes.Add(archetype);
@@ -819,6 +834,7 @@ public partial class World
     internal void DestroyArchetype(Archetype archetype)
     {
         var hash = Component.GetHashCode(archetype.Signature);
+        _lastFoundArchetype = null;
         Archetypes.Remove(archetype);
         RemoveFromHashGroup(hash, archetype);
 
@@ -1180,7 +1196,7 @@ public partial class World
         for (var index = 0; index < amount; index++)
         {
             GetOrCreateEntityInternal(out var entity);
-            archetype.Add(entity, out _, out var slot);
+            archetype.Add(entity, out var slot);
             EntityInfo.Add(entity.Id, archetype, slot, entity.Version);
 
             if (!entities.IsEmpty)
