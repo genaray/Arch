@@ -18,6 +18,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arch.Benchmarks.Comparison", "src\Arch.Benchmarks.Comparison\Arch.Benchmarks.Comparison.csproj", "{42E6DBCE-8003-4E77-8554-5C681E84F8EC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -76,6 +78,18 @@ Global
 		{ED70B997-588C-4CD3-88BA-8C7E99A0064B}.Release-Events|Any CPU.Build.0 = Release-Events|Any CPU
 		{ED70B997-588C-4CD3-88BA-8C7E99A0064B}.Release-PureECS|Any CPU.ActiveCfg = Release-PureECS|Any CPU
 		{ED70B997-588C-4CD3-88BA-8C7E99A0064B}.Release-PureECS|Any CPU.Build.0 = Release-PureECS|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug-Events|Any CPU.ActiveCfg = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug-Events|Any CPU.Build.0 = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug-PureECS|Any CPU.ActiveCfg = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Debug-PureECS|Any CPU.Build.0 = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release-Events|Any CPU.ActiveCfg = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release-Events|Any CPU.Build.0 = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release-PureECS|Any CPU.ActiveCfg = Debug|Any CPU
+		{42E6DBCE-8003-4E77-8554-5C681E84F8EC}.Release-PureECS|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

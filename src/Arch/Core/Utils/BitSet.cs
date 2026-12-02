@@ -221,6 +221,7 @@ public sealed class BitSet
 
     /// <summary>
     ///     Checks if any bits from this instance match those of the other instance.
+    ///     An instance without any bits matches none.
     /// </summary>
     /// <param name="other">The other <see cref="BitSet"/>.</param>
     /// <returns>True if they match, false if not.</returns>
@@ -241,15 +242,6 @@ public sealed class BitSet
                     return true;
                 }
             }
-
-            // Handle extra bits on our side that might just be all zero.
-            for (var i = min; i < _max; i++)
-            {
-                if (bits[i] > 0)
-                {
-                    return false;
-                }
-            }
         }
         else
         {
@@ -265,19 +257,9 @@ public sealed class BitSet
                     return true;
                 }
             }
-
-            // Handle extra bits on our side that might just be all zero.
-            for (var i = min; i < _max; i += _padding)
-            {
-                var vector = new Vector<uint>(_bits, i);
-                if (!Vector.EqualsAll(vector, Vector<uint>.Zero)) // Vectors are not zero bits[0] != 0 basically
-                {
-                    return false;
-                }
-            }
         }
 
-        return _highestBit <= 0;
+        return false;
     }
 
     /// <summary>
@@ -329,68 +311,7 @@ public sealed class BitSet
     /// <returns>True if they match, false if not.</returns>
     public bool Exclusive(BitSet other)
     {
-        var min = Math.Min(Math.Min(Length, other.Length), _max);
-
-        if (!Vector.IsHardwareAccelerated || min < _padding)
-        {
-            var bits = _bits.AsSpan();
-            var otherBits = other._bits.AsSpan();
-
-            // Bitwise xor, if both are not totally equal, return false
-            for (var i = 0; i < min; i++)
-            {
-                var bit = bits[i];
-                if ((bit ^ otherBits[i]) != 0)
-                {
-                    return false;
-                }
-            }
-
-            // handle extra bits on our side that might just be all zero
-            for (var i = min; i < _max; i++)
-            {
-                if (bits[i] != 0)
-                {
-                    return false;
-                }
-            }
-        }
-        else
-        {
-            // Vectorized bitwise xor, return true since any is met
-            for (var i = 0; i < min; i += _padding)
-            {
-                var vector = new Vector<uint>(_bits, i);
-                var otherVector = new Vector<uint>(other._bits, i);
-
-                var resultVector = Vector.Xor(vector, otherVector);
-                if (!Vector.EqualsAll(resultVector, Vector<uint>.Zero))
-                {
-                    return false;
-                }
-            }
-
-            // Handle extra bits on our side that might just be all zero.
-            for (var i = min; i < _max; i += _padding)
-            {
-                var vector = new Vector<uint>(_bits, i);
-                if (!Vector.EqualsAll(vector, Vector<uint>.Zero)) // Vectors are not zero bits[0] != 0 basically
-                {
-                    return false;
-                }
-            }
-        }
-
-        // Handle extra bits on the other side, they are not part of this set.
-        for (var i = min; i < other.Length; i++)
-        {
-            if (other._bits[i] != 0)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return SameBits(AsSpan(), other.AsSpan());
     }
 
     /// <summary>
@@ -460,9 +381,13 @@ public sealed class BitSet
             second = swap;
         }
 
-        if (!first.SequenceEqual(second[..first.Length]))
+        // Bit sets are usually just a few words, where a plain loop is cheaper than SequenceEqual.
+        for (var index = 0; index < first.Length; index++)
         {
-            return false;
+            if (first[index] != second[index])
+            {
+                return false;
+            }
         }
 
         for (var index = first.Length; index < second.Length; index++)

@@ -30,7 +30,7 @@ public partial class World
     public void Add<<#= generics #>>(Entity entity, <#= parameters #>)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateAddTransition(Component<<#= generics #>>.Signature, oldArchetype);
         var newArchetype = transition.Target;

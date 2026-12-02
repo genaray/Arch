@@ -27,7 +27,7 @@ public partial class World
     public void Remove<<#= generics #>>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(Component<<#= generics #>>.Signature, oldArchetype);
 

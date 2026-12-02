@@ -13,7 +13,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1>(ref slot,  in t0Component,in t1Component);
 
         OnComponentSet<T0>(entity);
@@ -25,7 +25,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2>(ref slot,  in t0Component,in t1Component,in t2Component);
 
         OnComponentSet<T0>(entity);
@@ -38,7 +38,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component);
 
         OnComponentSet<T0>(entity);
@@ -52,7 +52,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component);
 
         OnComponentSet<T0>(entity);
@@ -67,7 +67,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component);
 
         OnComponentSet<T0>(entity);
@@ -83,7 +83,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component);
 
         OnComponentSet<T0>(entity);
@@ -100,7 +100,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component);
 
         OnComponentSet<T0>(entity);
@@ -118,7 +118,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component);
 
         OnComponentSet<T0>(entity);
@@ -137,7 +137,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component);
 
         OnComponentSet<T0>(entity);
@@ -157,7 +157,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component);
 
         OnComponentSet<T0>(entity);
@@ -178,7 +178,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component);
 
         OnComponentSet<T0>(entity);
@@ -200,7 +200,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component);
 
         OnComponentSet<T0>(entity);
@@ -223,7 +223,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component);
 
         OnComponentSet<T0>(entity);
@@ -247,7 +247,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component);
 
         OnComponentSet<T0>(entity);
@@ -272,7 +272,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component);
 
         OnComponentSet<T0>(entity);
@@ -298,7 +298,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component);
 
         OnComponentSet<T0>(entity);
@@ -325,7 +325,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component);
 
         OnComponentSet<T0>(entity);
@@ -353,7 +353,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component);
 
         OnComponentSet<T0>(entity);
@@ -382,7 +382,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component);
 
         OnComponentSet<T0>(entity);
@@ -412,7 +412,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component,in t20Component);
 
         OnComponentSet<T0>(entity);
@@ -443,7 +443,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component,in t20Component,in t21Component);
 
         OnComponentSet<T0>(entity);
@@ -475,7 +475,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component,in t20Component,in t21Component,in t22Component);
 
         OnComponentSet<T0>(entity);
@@ -508,7 +508,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component,in t20Component,in t21Component,in t22Component,in t23Component);
 
         OnComponentSet<T0>(entity);
@@ -542,7 +542,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24>(ref slot,  in t0Component,in t1Component,in t2Component,in t3Component,in t4Component,in t5Component,in t6Component,in t7Component,in t8Component,in t9Component,in t10Component,in t11Component,in t12Component,in t13Component,in t14Component,in t15Component,in t16Component,in t17Component,in t18Component,in t19Component,in t20Component,in t21Component,in t22Component,in t23Component,in t24Component);
 
         OnComponentSet<T0>(entity);

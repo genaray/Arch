@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);NETSDK1206;CS0649</NoWarn>
+    <Configurations>Debug;Release</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Pass -p:ArchProjectPath=... to benchmark another checkout of Arch. -->
+    <ArchProjectPath Condition="'$(ArchProjectPath)' == ''">..\Arch\Arch.csproj</ArchProjectPath>
+    <!-- Pass -p:WithSourceGenerator=true to also measure the code of Arch.System.SourceGenerator. It needs a checkout of Arch.Extended next to Arch and
+         -p:ArchSource=local -p:ArchLocalPath=<the same Arch.csproj as ArchProjectPath>, so that it uses this Arch. -->
+    <ArchExtendedPath Condition="'$(ArchExtendedPath)' == ''">..\..\..\Arch.Extended</ArchExtendedPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(WithSourceGenerator)' == 'true'">
+    <DefineConstants>$(DefineConstants);WITH_SOURCE_GENERATOR</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(WithSourceGenerator)' == 'true'">
+    <ProjectReference Include="$(ArchExtendedPath)\Arch.System.SourceGenerator\Arch.System.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(ArchExtendedPath)\Arch.System\Arch.System.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ArchProjectPath)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.2" />
+    <PackageReference Include="DefaultEcs" Version="0.17.2" />
+    <PackageReference Include="Friflo.Engine.ECS" Version="3.6.0" />
+    <PackageReference Include="Frent" Version="0.4.0-beta" />
+    <PackageReference Include="Svelto.ECS" Version="3.3.2" />
+    <PackageReference Include="Svelto.Common" Version="3.3.2" />
+  </ItemGroup>
+
+</Project>

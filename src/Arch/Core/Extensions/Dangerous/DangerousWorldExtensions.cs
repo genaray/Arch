@@ -79,10 +79,10 @@ public static class DangerousWorldExtensions
     /// <param name="archetypes">The new list of <see cref="Archetype"/>s.</param>
     public static void SetArchetypes(this World world, List<Archetype> archetypes)
     {
-        world.Archetypes.Items.AddRange(archetypes);
-
         foreach (var archetype in archetypes)
         {
+            world.Archetypes.Add(archetype);
+
             var hash = Component.GetHashCode(archetype.Signature);
             world.AddToHashGroup(hash, archetype);
 
@@ -99,7 +99,7 @@ public static class DangerousWorldExtensions
     /// <param name="archetype">The <see cref="Archetype"/>.</param>
     public static void SetArchetype(this World world, Entity entity, Archetype archetype)
     {
-        world.EntityInfo.EntityData[entity.Id].Archetype = archetype;
+        world.EntityInfo.EntityData[entity.Id].ArchetypeId = archetype.Id;
     }
 
     /// <summary>

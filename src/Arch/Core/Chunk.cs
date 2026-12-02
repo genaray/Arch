@@ -184,6 +184,7 @@ public partial struct Chunk
         Entities = new Entity[Capacity];
         Components = new Array[ops.Length];
         _ops = ops;
+        _hasReferences = ContainsReferences(ops);
 
         // Init mapping.
         ComponentIdToArrayIndex = componentIdToArrayIndex;
@@ -197,6 +198,11 @@ public partial struct Chunk
     ///     The operations to create and move the elements of each of the <see cref="Components"/> arrays, at the same index as the array.
     /// </summary>
     private readonly ComponentOps[] _ops;
+
+    /// <summary>
+    ///     Whether any of the <see cref="Components"/> holds references, only then they have to be cleared when <see cref="Arch.Core.Entity"/>s leave this <see cref="Chunk"/>.
+    /// </summary>
+    private readonly bool _hasReferences;
 
     /// <summary>
     ///     The <see cref="Arch.Core.Entity"/>'s that are stored in this chunk.
@@ -372,11 +378,44 @@ public partial struct Chunk
 
     /// <summary>
     ///     Cleares this <see cref="Chunk"/>, an efficient method to delete all <see cref="Arch.Core.Entity"/>s.
-    ///     Does not dispose any resources nor modifies its <see cref="Capacity"/>.
+    ///     Releases the references held by their components, but does not dispose any resources nor modifies its <see cref="Capacity"/>.
     /// </summary>
     public void Clear()
     {
+        ClearComponents(0, Count);
         Count = 0;
+    }
+
+    /// <summary>
+    ///     Clears the components of a range of <see cref="Arch.Core.Entity"/>s, so they do not keep references alive.
+    ///     Does not modify the <see cref="Count"/>.
+    /// </summary>
+    /// <param name="index">The index of the first <see cref="Arch.Core.Entity"/>.</param>
+    /// <param name="length">The amount of <see cref="Arch.Core.Entity"/>s.</param>
+    internal void ClearComponents(int index, int length)
+    {
+        if (!_hasReferences)
+        {
+            return;
+        }
+
+        for (var i = 0; i < Components.Length; i++)
+        {
+            _ops[i].Clear(Components[i], index, length);
+        }
+    }
+
+    private static bool ContainsReferences(ComponentOps[] ops)
+    {
+        foreach (var op in ops)
+        {
+            if (op.ContainsReferences)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

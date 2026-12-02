@@ -295,6 +295,47 @@ public sealed class BitSetTest
     }
 
     /// <summary>
+    ///     Checks that <see cref="BitSet"/> any does not treat a set containing only the first bit as an empty one.
+    /// </summary>
+    [Test]
+    public void BitsetAnyWithFirstBit()
+    {
+        var bitSet1 = new BitSet();
+        bitSet1.SetBit(0);
+        var bitSet2 = new BitSet();
+        bitSet2.SetBit(5);
+
+        That(bitSet1.Any(bitSet2), Is.False);
+        That(new BitSet().Any(bitSet2), Is.False);
+
+        bitSet2.SetBit(0);
+        That(bitSet1.Any(bitSet2), Is.True);
+    }
+
+    /// <summary>
+    ///     Checks that <see cref="BitSet"/> exclusive detects additional bits, no matter in which of the two it is set.
+    /// <param name="low">The bit both have.</param>
+    /// <param name="high">The additional bit, in a higher uint than <paramref name="low"/>.</param>
+    /// </summary>
+    [Test]
+    [TestCase(5, 35)]
+    [TestCase(5, 3500)]
+    public void BitsetExclusiveWithAdditionalHigherBit(int low, int high)
+    {
+        var bitSet1 = new BitSet();
+        bitSet1.SetBit(low);
+        var bitSet2 = new BitSet();
+        bitSet2.SetBit(low);
+        bitSet2.SetBit(high);
+
+        That(bitSet1.Exclusive(bitSet2), Is.False);
+        That(bitSet2.Exclusive(bitSet1), Is.False);
+
+        bitSet1.SetBit(high);
+        That(bitSet1.Exclusive(bitSet2), Is.True);
+    }
+
+    /// <summary>
     ///     Checks if <see cref="ComponentType"/> Id borders a bitset size correctly.
     /// <param name="borderComponentId">The component Id bordering a bitset size</param>
     /// </summary>

@@ -212,7 +212,7 @@ public partial class World : IDisposable
 
         // Entity stuff.
         Archetypes = new Archetypes(archetypeCapacity);
-        EntityInfo = new EntityInfoStorage(baseChunkSize, entityCapacity);
+        EntityInfo = new EntityInfoStorage(Archetypes, baseChunkSize, entityCapacity);
         RecycledIds = new Stack<RecycledEntity>(entityCapacity);
 
         // Query.
@@ -256,6 +256,11 @@ public partial class World : IDisposable
     ///     The most recently destroyed id is reused first, since its memory is the most likely to be still cached.
     /// </summary>
     internal Stack<RecycledEntity> RecycledIds {  get; set; }
+
+    /// <summary>
+    ///     The <see cref="Archetype"/> that <see cref="GetOrCreate"/> or <see cref="TryGetArchetype(in Signature, out Archetype)"/> found or created last, which saves the search when the next one has the same <see cref="Signature"/>.
+    /// </summary>
+    private Archetype? _lastFoundArchetype;
 
     /// <summary>
     ///     A cache to map <see cref="QueryDescription"/> to their <see cref="Core.Query"/>, to avoid allocs.
@@ -333,7 +338,7 @@ public partial class World : IDisposable
 
         // Add to archetype & mapping
         var archetype = GetOrCreate(in types);
-        var allocatedEntities = archetype.Add(entity, out _, out var slot);
+        var allocatedEntities = archetype.Add(entity, out var slot);
 
         // Resize map & Array to fit all potential new entities
         Capacity += allocatedEntities;
@@ -365,14 +370,14 @@ public partial class World : IDisposable
     internal void Move(Entity entity, ref EntityData data, Archetype source, Archetype destination, out Slot destinationSlot, ArchetypeTransition? transition = null)
     {
         // Entity should match the supplied EntityData.
-        Debug.Assert(entity == data.Archetype.Entity(ref data.Slot));
+        Debug.Assert(entity == source.Entity(ref data.Slot));
 
         // A common mistake, happening in many cases.
         Debug.Assert(source != destination, "From-Archetype is the same as the To-Archetype. Entities cannot move within the same archetype using this function. Probably an attempt was made to attach already existing components to the entity or to remove non-existing ones.");
 
         // Copy entity to other archetype
         var slot = data.Slot;
-        var allocatedEntities = destination.Add(entity, out _, out destinationSlot);
+        var allocatedEntities = destination.Add(entity, out destinationSlot);
         if (transition is null)
         {
             Archetype.CopyComponents(source, ref slot, destination, ref destinationSlot);
@@ -387,7 +392,7 @@ public partial class World : IDisposable
         // Update moved entity from the remove
         EntityInfo.Move(movedEntity, slot);
 
-        data.Archetype = destination;
+        data.ArchetypeId = destination.Id;
         data.Slot = destinationSlot;
 
         // Calculate the entity difference between the moved archetypes to allocate more space accordingly.
@@ -419,7 +424,7 @@ public partial class World : IDisposable
 
         // Remove from archetype and move other entity to replace its slot
         ref var entityData = ref EntityInfo.GetEntityData(entity.Id);
-        entityData.Archetype.Remove(entityData.Slot, out var movedEntityId);
+        Archetypes.GetById(entityData.ArchetypeId).Remove(entityData.Slot, out var movedEntityId);
         EntityInfo.Move(movedEntityId, entityData.Slot);
 
         DestroyEntityInternal(entity);
@@ -559,6 +564,7 @@ public partial class World : IDisposable
         Size = 0;
 
         // Clear
+        _lastFoundArchetype = null;
         RecycledIds.Clear();
         JobHandles.Clear();
         GroupToArchetype.Clear();
@@ -687,6 +693,7 @@ public partial class World
 
         // Create archetype
         archetype = new Archetype(signature, BaseChunkSize, BaseChunkEntityCount);
+        _lastFoundArchetype = archetype;
 
         AddToHashGroup(signature.GetHashCode(), archetype);
         Archetypes.Add(archetype);
@@ -742,14 +749,22 @@ public partial class World
     /// <param name="signature">Its <see cref="Signature"/>.</param>
     /// <param name="archetype">The found <see cref="Archetype"/>.</param>
     /// <returns>True if found, otherwise false.</returns>
-    [Pure]
     public bool TryGetArchetype(in Signature signature, [MaybeNullWhen(false)] out Archetype archetype)
     {
+        // Creating many entities of the same structure asks for the same archetype again and again.
+        var last = _lastFoundArchetype;
+        if (last is not null && ReferenceEquals(last.Signature.ComponentsArray, signature.ComponentsArray))
+        {
+            archetype = last;
+            return true;
+        }
+
         GroupToArchetype.TryGetValue(signature.GetHashCode(), out var candidate);
         while (candidate != null)
         {
             if (candidate.Signature.Equals(signature))
             {
+                _lastFoundArchetype = candidate;
                 archetype = candidate;
                 return true;
             }
@@ -819,6 +834,7 @@ public partial class World
     internal void DestroyArchetype(Archetype archetype)
     {
         var hash = Component.GetHashCode(archetype.Signature);
+        _lastFoundArchetype = null;
         Archetypes.Remove(archetype);
         RemoveFromHashGroup(hash, archetype);
 
@@ -1009,8 +1025,6 @@ public partial class World
                     OnEntityDestroyed(entity);
                     DestroyEntityInternal(entity);
                 }
-
-                chunk.Clear();
             }
 
             archetype.Clear();
@@ -1182,7 +1196,7 @@ public partial class World
         for (var index = 0; index < amount; index++)
         {
             GetOrCreateEntityInternal(out var entity);
-            archetype.Add(entity, out _, out var slot);
+            archetype.Add(entity, out var slot);
             EntityInfo.Add(entity.Id, archetype, slot, entity.Version);
 
             if (!entities.IsEmpty)
@@ -1231,7 +1245,7 @@ public partial class World
     public void Set<T>(Entity entity, in T? component = default)
     {
         ref var entityData = ref EntityInfo.GetEntityData(entity.Id);
-        entityData.Archetype.Set(ref entityData.Slot, in component);
+        Archetypes.GetById(entityData.ArchetypeId).Set(ref entityData.Slot, in component);
         OnComponentSet<T>(entity);
     }
 
@@ -1258,7 +1272,7 @@ public partial class World
     public ref T Get<T>(Entity entity)
     {
         ref var entityData = ref EntityInfo.GetEntityData(entity.Id);
-        return ref entityData.Archetype.Get<T>(ref entityData.Slot);
+        return ref Archetypes.GetById(entityData.ArchetypeId).Get<T>(ref entityData.Slot);
     }
 
     /// <summary>
@@ -1273,13 +1287,13 @@ public partial class World
     public bool TryGet<T>(Entity entity, out T? component)
     {
         ref var slot = ref EntityInfo.GetEntityData(entity.Id);
-        if (!slot.Archetype.TryIndex<T>(out int compIndex))
+        if (!Archetypes.GetById(slot.ArchetypeId).TryIndex<T>(out int compIndex))
         {
             component = default;
             return false;
         }
 
-        ref var chunk = ref slot.Archetype.GetChunk(slot.Slot.ChunkIndex);
+        ref var chunk = ref Archetypes.GetById(slot.ArchetypeId).GetChunk(slot.Slot.ChunkIndex);
         Debug.Assert(compIndex != -1 && compIndex < chunk.Components.Length, $"Index is out of bounds, component {typeof(T)} with id {compIndex} does not exist in this archetype.");
 
         var array = Unsafe.As<T[]>(chunk.Components.DangerousGetReferenceAt(compIndex));
@@ -1299,14 +1313,14 @@ public partial class World
     {
         ref var slot = ref EntityInfo.GetEntityData(entity.Id);
 
-        if (!slot.Archetype.TryIndex<T>(out int compIndex))
+        if (!Archetypes.GetById(slot.ArchetypeId).TryIndex<T>(out int compIndex))
         {
             exists = false;
             return ref Unsafe.NullRef<T>();
         }
 
         exists = true;
-        ref var chunk = ref slot.Archetype.GetChunk(slot.Slot.ChunkIndex);
+        ref var chunk = ref Archetypes.GetById(slot.ArchetypeId).GetChunk(slot.Slot.ChunkIndex);
         Debug.Assert(compIndex != -1 && compIndex < chunk.Components.Length, $"Index is out of bounds, component {typeof(T)} with id {compIndex} does not exist in this archetype.");
 
         var array = Unsafe.As<T[]>(chunk.Components.DangerousGetReferenceAt(compIndex));
@@ -1351,7 +1365,7 @@ public partial class World
     internal void Add<T>(Entity entity, out Archetype newArchetype, out Slot slot)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
         var type = Component<T>.ComponentType;
         var transition = GetOrCreateAddTransition(in type, oldArchetype);
         newArchetype = transition.Target;
@@ -1406,7 +1420,7 @@ public partial class World
     public void Remove<T>(Entity entity)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var type = Component<T>.ComponentType;
         var transition = GetOrCreateRemoveTransition(in type, oldArchetype);
@@ -1433,7 +1447,7 @@ public partial class World
     public void Set(Entity entity, object component)
     {
         var entitySlot = EntityInfo.GetEntityData(entity.Id);
-        entitySlot.Archetype.Set(ref entitySlot.Slot, component);
+        Archetypes.GetById(entitySlot.ArchetypeId).Set(ref entitySlot.Slot, component);
         OnComponentSet(entity, (ComponentType)component.GetType());
     }
 
@@ -1448,7 +1462,7 @@ public partial class World
         var entitySlot = EntityInfo.GetEntityData(entity.Id);
         foreach (var cmp in components)
         {
-            entitySlot.Archetype.Set(ref entitySlot.Slot, cmp);
+            Archetypes.GetById(entitySlot.ArchetypeId).Set(ref entitySlot.Slot, cmp);
             OnComponentSet(entity, (ComponentType)cmp.GetType());
         }
     }
@@ -1500,7 +1514,7 @@ public partial class World
     public object? Get(Entity entity, ComponentType type)
     {
         var entitySlot = EntityInfo.GetEntityData(entity.Id);
-        return entitySlot.Archetype.Get(ref entitySlot.Slot, type);
+        return Archetypes.GetById(entitySlot.ArchetypeId).Get(ref entitySlot.Slot, type);
     }
 
     /// <summary>
@@ -1518,7 +1532,7 @@ public partial class World
         for (var index = 0; index < types.Length; index++)
         {
             var type = types[index];
-            array[index] = entitySlot.Archetype.Get(ref entitySlot.Slot, type);
+            array[index] = Archetypes.GetById(entitySlot.ArchetypeId).Get(ref entitySlot.Slot, type);
         }
 
         return array;
@@ -1537,7 +1551,7 @@ public partial class World
         for (var index = 0; index < types.Length; index++)
         {
             var type = types[index];
-            components[index] = entitySlot.Archetype.Get(ref entitySlot.Slot, type);
+            components[index] = Archetypes.GetById(entitySlot.ArchetypeId).Get(ref entitySlot.Slot, type);
         }
     }
 
@@ -1555,13 +1569,13 @@ public partial class World
     {
         var slot = EntityInfo.GetEntityData(entity.Id);
 
-        if (!slot.Archetype.TryIndex(type, out int compIndex))
+        if (!Archetypes.GetById(slot.ArchetypeId).TryIndex(type, out int compIndex))
         {
             component = default;
             return false;
         }
 
-        ref var chunk = ref slot.Archetype.GetChunk(slot.Slot.ChunkIndex);
+        ref var chunk = ref Archetypes.GetById(slot.ArchetypeId).GetChunk(slot.Slot.ChunkIndex);
         Debug.Assert(compIndex != -1 && compIndex < chunk.Components.Length, $"Index is out of bounds, component {type} with id {compIndex} does not exist in this archetype.");
         component = chunk.GetBoxed(compIndex, slot.Slot.Index);
         return true;
@@ -1582,7 +1596,7 @@ public partial class World
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
 
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
         var type = (ComponentType)cmp.GetType();
         var transition = GetOrCreateAddTransition(in type, oldArchetype);
         var newArchetype = transition.Target;
@@ -1605,7 +1619,7 @@ public partial class World
     public void AddRange(Entity entity, Span<object> components)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         // BitSet to stack/span bitset, size big enough to contain ALL registered components.
         Span<uint> stack = stackalloc uint[BitSet.RequiredLength(ComponentRegistry.Size)];
@@ -1672,7 +1686,7 @@ public partial class World
     internal void AddRangeWithoutEvents(Entity entity, Span<ComponentType> components)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateAddTransition(components, oldArchetype);
         Move(entity, ref data, oldArchetype, transition.Target, out _, transition);
@@ -1690,7 +1704,7 @@ public partial class World
     public void Remove(Entity entity, ComponentType type)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
         var transition = GetOrCreateRemoveTransition(in type, oldArchetype);
 
         OnComponentRemoved(entity, type);
@@ -1710,7 +1724,7 @@ public partial class World
     public void RemoveRange(Entity entity, Span<ComponentType> types)
     {
         ref var data = ref EntityInfo.EntityData[entity.Id];
-        var oldArchetype = data.Archetype;
+        var oldArchetype = Archetypes.GetById(data.ArchetypeId);
 
         var transition = GetOrCreateRemoveTransition(types, oldArchetype);
 
@@ -1800,7 +1814,7 @@ public partial class World
     public ref readonly Chunk GetChunk(Entity entity)
     {
         var entityInfo = EntityInfo.GetEntityData(entity.Id);
-        return ref entityInfo.Archetype.GetChunk(entityInfo.Slot.ChunkIndex);
+        return ref Archetypes.GetById(entityInfo.ArchetypeId).GetChunk(entityInfo.Slot.ChunkIndex);
     }
 
     /// <summary>
@@ -1826,7 +1840,7 @@ public partial class World
     {
         // Get archetype and chunk.
         var entitySlot = EntityInfo.GetEntityData(entity.Id);
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         ref var chunk = ref archetype.GetChunk(entitySlot.Slot.ChunkIndex);
         var components = chunk.Components;
 

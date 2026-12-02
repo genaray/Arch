@@ -71,6 +71,11 @@ internal abstract class ComponentOps
     }
 
     /// <summary>
+    ///     Whether the components hold references, which have to be cleared so they do not keep objects alive.
+    /// </summary>
+    internal abstract bool ContainsReferences { get; }
+
+    /// <summary>
     ///     Creates a component array.
     /// </summary>
     /// <param name="capacity">Its length.</param>
@@ -87,6 +92,11 @@ internal abstract class ComponentOps
     ///     The source and the destination may be the same slot.
     /// </summary>
     internal abstract void Move(Array source, int sourceIndex, Array destination, int destinationIndex);
+
+    /// <summary>
+    ///     Clears a range of components if they hold references, so they do not keep them alive.
+    /// </summary>
+    internal abstract void Clear(Array array, int index, int length);
 
     /// <summary>
     ///     Returns one component as an <see cref="object"/>, instead of <see cref="Array.GetValue(int)"/>.
@@ -113,6 +123,11 @@ internal sealed class ComponentOps<T> : ComponentOps
         get { return typeof(T); }
     }
 
+    internal override bool ContainsReferences
+    {
+        get { return RuntimeHelpers.IsReferenceOrContainsReferences<T>(); }
+    }
+
     internal override Array Create(int capacity)
     {
         return capacity == 0 ? Array.Empty<T>() : new T[capacity];
@@ -131,6 +146,14 @@ internal sealed class ComponentOps<T> : ComponentOps
         if (RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
             item = default!;
+        }
+    }
+
+    internal override void Clear(Array array, int index, int length)
+    {
+        if (ContainsReferences)
+        {
+            Array.Clear(array, index, length);
         }
     }
 
@@ -163,6 +186,11 @@ internal sealed class UntypedComponentOps : ComponentOps
         get { return _type; }
     }
 
+    internal override bool ContainsReferences
+    {
+        get { return true; }
+    }
+
     internal override Array Create(int capacity)
     {
         return Array.CreateInstance(_type, capacity);
@@ -177,6 +205,11 @@ internal sealed class UntypedComponentOps : ComponentOps
     {
         Array.Copy(source, sourceIndex, destination, destinationIndex, 1);
         Array.Clear(source, sourceIndex, 1);
+    }
+
+    internal override void Clear(Array array, int index, int length)
+    {
+        Array.Clear(array, index, length);
     }
 
     internal override object? GetBoxed(Array array, int index)

@@ -29,7 +29,7 @@ public partial class World
     {
         ref var entitySlot = ref EntityInfo.GetEntityData(entity.Id);
         var slot = entitySlot.Slot;
-        var archetype = entitySlot.Archetype;
+        var archetype = Archetypes.GetById(entitySlot.ArchetypeId);
         archetype.Set<<#= generics #>>(ref slot,  <#= inParameters #>);
 
         <#= Indent(events, 8) #>

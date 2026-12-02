@@ -80,6 +80,33 @@ public sealed partial class WorldTest
     }
 
     [Test]
+    public void TryGetArchetypeFindsSameArchetypeRepeatedlyAndByEqualSignature()
+    {
+        var signature = new Signature(typeof(Transform), typeof(Ai));
+        var archetype = _world.GetArchetype(_world.Create(in signature));
+
+        That(_world.TryGetArchetype(in signature, out var first), Is.True);
+        That(_world.TryGetArchetype(in signature, out var second), Is.True);
+        That(_world.TryGetArchetype(new Signature(typeof(Transform), typeof(Ai)), out var equal), Is.True);
+
+        That(first, Is.SameAs(archetype));
+        That(second, Is.SameAs(archetype));
+        That(equal, Is.SameAs(archetype));
+    }
+
+    [Test]
+    public void TryGetArchetypeDoesNotReturnCachedArchetypeAfterClear()
+    {
+        var signature = new Signature(typeof(Transform), typeof(Ai));
+        _world.Create(in signature);
+        That(_world.TryGetArchetype(in signature, out _), Is.True);
+
+        _world.Clear();
+
+        That(_world.TryGetArchetype(in signature, out _), Is.False);
+    }
+
+    [Test]
     public void CreateSingleComponentBatchOnFreshWorld()
     {
         using var world = World.Create();
