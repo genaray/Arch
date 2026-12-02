@@ -216,6 +216,18 @@ public class Archetypes : IDisposable
     }
 
     /// <summary>
+    ///     Tries to find the <see cref="Archetype"/> with the given <see cref="Archetype.Id"/>, for an id that might not be valid, for example the one of an <see cref="EntityData"/> that is not used.
+    /// </summary>
+    /// <param name="id">The <see cref="Archetype.Id"/>.</param>
+    /// <param name="archetype">The <see cref="Archetype"/>, if there is one with this id.</param>
+    /// <returns>True if there is one, otherwise false.</returns>
+    public bool TryGetById(int id, [MaybeNullWhen(false)] out Archetype archetype)
+    {
+        archetype = (uint)id < (uint)_idCount ? _archetypesById[id] : null;
+        return archetype is not null;
+    }
+
+    /// <summary>
     ///     Returns a <see cref="Span{T}"/> of this instance.
     /// </summary>
     /// <returns>The <see cref="Span{T}"/>.</returns>
