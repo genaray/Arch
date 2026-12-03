@@ -1866,6 +1866,16 @@ public partial class World
     public World Copy()
     {
         var copy = Create();
+
+        // Keep the recycled ids in the same order, since a new id comes from Size and would otherwise reuse the id of a copied entity
+        var recycledIds = RecycledIds.ToArray();
+        for (var index = recycledIds.Length - 1; index >= 0; index--)
+        {
+            copy.RecycledIds.Push(recycledIds[index]);
+        }
+
+        copy.EntityInfo.EnsureCapacity(Size + RecycledIds.Count);
+
         var archetypes = Archetypes.Items;
         for (var index= 0; index < archetypes.Count; index++)
         {
@@ -1874,12 +1884,27 @@ public partial class World
             {
                 continue;
             }
-            
+
             var newArchetype = copy.GetOrCreate(archetype.Signature);
+            var oldCapacity = newArchetype.EntityCapacity;
             Archetype.Copy(archetype, newArchetype, false);
             copy.Size += newArchetype.EntityCount;
+
+            // Adjust capacity since the new archetype may have changed in size, Create relies on it to resize EntityInfo
+            copy.Capacity += newArchetype.EntityCapacity - oldCapacity;
+
+            // Register the copied entities, so the copy finds them by their Entity
+            for (var chunkIndex = 0; chunkIndex <= newArchetype.Count; chunkIndex++)
+            {
+                ref var chunk = ref newArchetype.GetChunk(chunkIndex);
+                for (var entityIndex = 0; entityIndex < chunk.Count; entityIndex++)
+                {
+                    var entity = chunk.Entity(entityIndex);
+                    copy.EntityInfo.Add(entity.Id, newArchetype, new Slot(entityIndex, chunkIndex), entity.Version);
+                }
+            }
         }
-        
+
         return copy;
     }
 }
