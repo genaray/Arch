@@ -340,6 +340,43 @@ public partial struct Chunk
     }
 
     /// <summary>
+    ///     Returns a reference to an <see cref="Arch.Core.Entity"/> by a native int index, like the ones the <see cref="EntityEnumerator"/> returns.
+    /// </summary>
+    /// <param name="index">Its index inside the <see cref="Chunk"/>.</param>
+    /// <returns>A reference to the <see cref="Arch.Core.Entity"/>.</returns>
+    [Pure]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public ref Entity Entity(nint index)
+    {
+        return ref Unsafe.Add(ref Entities.DangerousGetReference(), index);
+    }
+
+    /// <summary>
+    ///     Returns a reference to a component by a native int index, like the ones the <see cref="EntityEnumerator"/> returns.
+    /// </summary>
+    /// <typeparam name="T">The component type.</typeparam>
+    /// <param name="index">The index inside the <see cref="Chunk"/>.</param>
+    /// <returns>A reference to the component.</returns>
+    [Pure]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public ref T Get<T>(nint index)
+    {
+        return ref Unsafe.Add(ref GetFirst<T>(), index);
+    }
+
+    /// <summary>
+    ///     Returns a <see cref="EntityComponents{T}"/> by a native int index, like the ones the <see cref="EntityEnumerator"/> returns.
+    /// </summary>
+    /// <typeparam name="T">The component type.</typeparam>
+    /// <param name="index">The index inside the <see cref="Chunk"/>.</param>
+    /// <returns>The <see cref="EntityComponents{T}"/>.</returns>
+    [Pure]
+    public EntityComponents<T> GetRow<T>(nint index)
+    {
+        return GetRow<T>((int)index);
+    }
+
+    /// <summary>
     ///     Removes the <see cref="Arch.Core.Entity"/> at an index with all its components.
     ///     Copies the last <see cref="Arch.Core.Entity"/> in its place to ensure a uniform array.
     ///     This won't fire an event for <see cref="ComponentRemovedHandler"/>.

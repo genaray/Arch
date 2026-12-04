@@ -1,0 +1,71 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+public partial class World
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var refParameters = AppendGenericRefParameters(index);
+        var insertParams = InsertGenericRefParams(index);
+#>
+    /// <summary>
+    ///     Calls a <see cref="ForEach{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(in QueryDescription, ForEach{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEach<<#= generics #>> forEach)
+    {
+        var job = new StructuralForEachJob<<#= generics #>>(forEach);
+        InlineStructuralQuery<StructuralForEachJob<<#= generics #>>, <#= generics #>>(in description, ref job);
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEachWithEntity{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(in QueryDescription, ForEachWithEntity{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEachWithEntity<<#= generics #>> forEach)
+    {
+        var job = new StructuralForEachWithEntityJob<<#= generics #>>(forEach);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<<#= generics #>>, <#= generics #>>(in description, ref job);
+    }
+
+    private readonly struct StructuralForEachJob<<#= generics #>> : IForEach<<#= generics #>>
+    {
+        private readonly ForEach<<#= generics #>> _forEach;
+
+        public StructuralForEachJob(ForEach<<#= generics #>> forEach)
+        {
+            _forEach = forEach;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Update(<#= refParameters #>)
+        {
+            _forEach(<#= insertParams #>);
+        }
+    }
+
+    private readonly struct StructuralForEachWithEntityJob<<#= generics #>> : IForEachWithEntity<<#= generics #>>
+    {
+        private readonly ForEachWithEntity<<#= generics #>> _forEach;
+
+        public StructuralForEachWithEntityJob(ForEachWithEntity<<#= generics #>> forEach)
+        {
+            _forEach = forEach;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Update(Entity entity, <#= refParameters #>)
+        {
+            _forEach(entity, <#= insertParams #>);
+        }
+    }
+
+<#
+    }
+#>
+}

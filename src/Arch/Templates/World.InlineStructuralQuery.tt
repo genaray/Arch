@@ -1,0 +1,65 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+public partial class World
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var getFirstElement = AppendGetFirstComponentFrom(index, "chunk.Chunk.");
+        var getComponents = AppendGetComponentsFromFirst(index);
+        var insertParams = InsertGenericRefParams(index);
+        var carryOver = AppendCarryOverCalls(index);
+#>
+    /// <summary>
+    ///     Calls an <see cref="IForEach{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, <#= generics #>}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, <#= generics #>>(in QueryDescription description, ref T iForEach) where T : struct, IForEach<<#= generics #>>
+    {
+        InlineStructuralQuery<T, <#= generics #>>(Query(in description), ref iForEach);
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, <#= generics #>}(in QueryDescription, ref T)"/>
+    public void InlineStructuralQuery<T, <#= generics #>>(Query query, ref T iForEach) where T : struct, IForEach<<#= generics #>>
+    {
+        using var pass = BeginStructuralPass(query);
+        foreach (var chunk in pass.Chunks)
+        {
+            var archetype = chunk.Archetype;
+            var tombstonesHandled = archetype.TombstoneCount;
+            <#= Indent(getFirstElement, 12) #>
+            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
+            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
+            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            {
+                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
+                {
+                    continue;
+                }
+
+                <#= Indent(getComponents, 16) #>
+                iForEach.Update(<#= insertParams #>);
+
+                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
+                if (archetype.TombstoneCount != tombstonesHandled)
+                {
+                    tombstonesHandled = archetype.TombstoneCount;
+                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
+                    {
+                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
+                        <#= Indent(carryOver, 24) #>
+                    }
+                }
+            }
+        }
+    }
+
+<#
+    }
+#>
+}

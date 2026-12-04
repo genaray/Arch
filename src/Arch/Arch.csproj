@@ -269,6 +269,18 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineQuery.cs</LastGenOutput>
     </None>
+    <None Update="Templates\World.InlineStructuralQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.InlineStructuralQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\World.InlineStructuralEntityQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.InlineStructuralEntityQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\World.StructuralQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.StructuralQuery.cs</LastGenOutput>
+    </None>
     <None Update="Templates\World.InlineQueryWithRef.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineQueryWithRef.cs</LastGenOutput>
@@ -492,6 +504,21 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>World.InlineQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.InlineStructuralQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.InlineStructuralQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.InlineStructuralEntityQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.InlineStructuralEntityQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.StructuralQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.StructuralQuery.tt</DependentUpon>
     </Compile>
     <Compile Update="Templates\World.InlineQueryWithRef.cs">
       <AutoGen>True</AutoGen>

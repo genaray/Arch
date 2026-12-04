@@ -128,6 +128,12 @@ public class Archetypes : IDisposable
     internal const int InvalidId = -1;
 
     /// <summary>
+    ///     How many <see cref="StructuralPass"/>es are running over archetypes of the world right now.
+    ///     Queries read it to find out cheaply whether they have to look for archetypes that are in a pass.
+    /// </summary>
+    internal int RunningStructuralPasses;
+
+    /// <summary>
     ///     The cached hashcode.
     /// </summary>
     private int _hashCode;
@@ -648,6 +654,13 @@ public sealed partial class Archetype
     /// <returns>True if a <see cref="Chunk"/> was deleted, otherwise false.</returns>
     internal void Remove(Slot slot, out int movedEntityId)
     {
+        // A structural pass must not see rows shift under it, see the structural pass part of this class.
+        if (IsInStructuralPass)
+        {
+            RemoveWithTombstone(slot, out movedEntityId);
+            return;
+        }
+
         // Move the last entity from the last chunk into the chunk to replace the removed entity directly
         ref var chunk = ref GetChunk(slot.ChunkIndex);
         ref var lastChunk = ref CurrentChunk;

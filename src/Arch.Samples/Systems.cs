@@ -232,8 +232,8 @@ public sealed class DrawSystem : SystemBase<GameTime>
             foreach(var index in chunk)
             {
                 // Get refs to position and sprite.
-                ref var position = ref positions[index];
-                ref var sprite = ref sprites[index];
+                ref var position = ref positions[(int)index];
+                ref var sprite = ref sprites[(int)index];
                 _batch.Draw(sprite.Texture2D, position.Vec2, sprite.Color);  // Draw
             }
         }

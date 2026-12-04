@@ -373,8 +373,8 @@ public readonly ref struct ChunkRangeIterator
 [SkipLocalsInit]
 public ref struct EntityEnumerator
 {
-    private int _index;
-    private readonly int _length;
+    private nint _index;
+    private readonly nint _length;
 
     /// <summary>
     ///     Initializes a new instance of the <see cref="EntityEnumerator"/> struct.
@@ -406,8 +406,9 @@ public ref struct EntityEnumerator
 
     /// <summary>
     ///     Returns a reference to the current <see cref="Entity"/>.
+    ///     The index is a native int, which the JIT can use to address memory directly: loops over it are noticeably faster than loops over an int.
     /// </summary>
-    public int Current
+    public nint Current
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => _index;
