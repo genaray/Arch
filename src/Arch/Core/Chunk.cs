@@ -487,31 +487,34 @@ public partial struct Chunk
     /// </summary>
     /// <typeparam name="T">The componen type.</typeparam>
     /// <returns>The index in the <see cref="Components"/> array.</returns>
+    /// <remarks>
+    ///     The lookup is bounds checked. An id the chunk does not know is outside of its table, and a component the chunk does not have is a -1 in it,
+    ///     both used to read memory outside of the arrays. A plain array access costs nothing measurable here, benchmarked on .NET 6 and .NET 10,
+    ///     while a hand written check with its own exception was up to 60 percent slower, it kept the JIT from inlining the callers.
+    /// </remarks>
+    /// <exception cref="IndexOutOfRangeException">The <see cref="Chunk"/> does not have the component.</exception>
     [SkipLocalsInit]
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int Index<T>()
     {
         var id = Component<T>.ComponentType.Id;
-        Debug.Assert(id != -1 && id < ComponentIdToArrayIndex.Length, $"Index is out of bounds, component {typeof(T)} with id {id} does not exist in this chunk.");
-        return ComponentIdToArrayIndex.DangerousGetReferenceAt(id);
+        return ComponentIdToArrayIndex[id];
     }
 
     /// <summary>
-    ///     Returns the component array for a given component in an unsafe manner.
+    ///     Returns the component array for a given component, the array is only cast, not checked, to its type.
     /// </summary>
     /// <typeparam name="T">The component type.</typeparam>
     /// <returns>The array.</returns>
+    /// <exception cref="IndexOutOfRangeException">The <see cref="Chunk"/> does not have the component.</exception>
     [SkipLocalsInit]
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T[] GetArray<T>()
     {
         var index = Index<T>();
-        Debug.Assert(index != -1 && index < Components.Length, $"Index is out of bounds, component {typeof(T)} with id {index} does not exist in this chunk.");
-
-        var array = Components.DangerousGetReferenceAt(index);
-        return Unsafe.As<T[]>(array);
+        return Unsafe.As<T[]>(Components[index]);
     }
 
 
@@ -668,7 +671,7 @@ public partial struct Chunk
     public Array GetArray(ComponentType type)
     {
         var index = Index(type);
-        return Components.DangerousGetReferenceAt(index);
+        return Components[index];
     }
 }
 
