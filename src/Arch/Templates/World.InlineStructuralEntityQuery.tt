@@ -1,0 +1,75 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+public partial class World
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var getFirstElement = AppendGetFirstComponentFrom(index, "chunk.Chunk.");
+        var getComponents = AppendGetComponentsFromFirst(index);
+        var insertParams = InsertGenericRefParams(index);
+#>
+    /// <summary>
+    ///     Calls a new <see cref="IForEachWithEntity{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineEntityQuery{T, <#= generics #>}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralEntityQuery<T, <#= generics #>>(in QueryDescription description) where T : struct, IForEachWithEntity<<#= generics #>>
+    {
+        InlineStructuralEntityQuery<T, <#= generics #>>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralEntityQuery{T, <#= generics #>}(in QueryDescription)"/>
+    public void InlineStructuralEntityQuery<T, <#= generics #>>(Query query) where T : struct, IForEachWithEntity<<#= generics #>>
+    {
+        var iForEach = new T();
+        InlineStructuralEntityQuery<T, <#= generics #>>(query, ref iForEach);
+    }
+
+    /// <summary>
+    ///     Calls an <see cref="IForEachWithEntity{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineEntityQuery{T, <#= generics #>}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralEntityQuery<T, <#= generics #>>(in QueryDescription description, ref T iForEach) where T : struct, IForEachWithEntity<<#= generics #>>
+    {
+        InlineStructuralEntityQuery<T, <#= generics #>>(Query(in description), ref iForEach);
+    }
+
+    /// <inheritdoc cref="InlineStructuralEntityQuery{T, <#= generics #>}(in QueryDescription, ref T)"/>
+    public void InlineStructuralEntityQuery<T, <#= generics #>>(Query query, ref T iForEach) where T : struct, IForEachWithEntity<<#= generics #>>
+    {
+        using var pass = BeginStructuralPass(query);
+        foreach (var chunk in pass.Chunks)
+        {
+            InlineStructuralEntityChunk<T, <#= generics #>>(chunk, ref iForEach);
+        }
+    }
+
+    /// <summary>
+    ///     Calls the <see cref="IForEachWithEntity{<#= generics #>}"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose. Inlined into the method that owns the <see cref="StructuralPass"/>,
+    ///     which has a try-finally block, the JIT kept the loop's variables on the stack and the queries were up to 40 percent slower in the benchmarks.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="iForEach">The struct instance of the generic type being invoked.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void InlineStructuralEntityChunk<T, <#= generics #>>(StructuralChunk chunk, ref T iForEach) where T : struct, IForEachWithEntity<<#= generics #>>
+    {
+        ref var entityFirstElement = ref chunk.Chunk.Entity(0);
+        <#= Indent(getFirstElement, 8) #>
+        foreach (var entityIndex in chunk.Rows<<#= generics #>>())
+        {
+            var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
+            <#= Indent(getComponents, 12) #>
+            iForEach.Update(entity, <#= insertParams #>);
+        }
+    }
+
+<#
+    }
+#>
+}

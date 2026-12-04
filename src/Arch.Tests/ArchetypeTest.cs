@@ -289,8 +289,8 @@ public sealed class ArchetypeTest
             foreach (var index in chunk)
             {
                 ref var entity = ref chunk.Entity(index);
-                ref var transform = ref transforms[index];
-                ref var rotation = ref rotations[index];
+                ref var transform = ref transforms[(int)index];
+                ref var rotation = ref rotations[(int)index];
 
                 // All source items done, break loop
                 if (sourceCounter == 0)
@@ -314,8 +314,8 @@ public sealed class ArchetypeTest
             foreach (var index in chunk)
             {
                 ref var entity = ref chunk.Entity(index);
-                ref var transform = ref transforms[index];
-                ref var rotation = ref rotations[index];
+                ref var transform = ref transforms[(int)index];
+                ref var rotation = ref rotations[(int)index];
 
                 // Skip all entrys till we are at the end of the old destination archetype where the new values should begin
                 if (sourceCounter > 0)

@@ -473,15 +473,7 @@ public partial class World : IDisposable
     [Pure]
     public int CountEntities(in QueryDescription queryDescription)
     {
-        var counter = 0;
-        var query = Query(in queryDescription);
-        foreach (var archetype in query.GetArchetypeIterator())
-        {
-            var entities = archetype.EntityCount;
-            counter += entities;
-        }
-
-        return counter;
+        return Query(in queryDescription).CountEntities();
     }
 
     /// <summary>

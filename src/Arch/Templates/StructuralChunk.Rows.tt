@@ -1,0 +1,181 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+
+public readonly partial struct StructuralChunk
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+#>
+    /// <summary>
+    ///     The rows to visit, like <see cref="Rows()"/>, for a loop that writes <c><#= generics #></c> by <c>ref</c>.
+    ///     If the loop moves the entity of a row, for example by adding a component, the last values of those components are carried over to the entity's new row.
+    ///     That happens when the enumerator moves on or is disposed, so the loop does not have to do anything for it.
+    /// </summary>
+    /// <returns>The <see cref="StructuralRowIterator{<#= generics #>}"/>.</returns>
+    public StructuralRowIterator<<#= generics #>> Rows<<#= generics #>>()
+    {
+        return new StructuralRowIterator<<#= generics #>>(this);
+    }
+
+<#
+    }
+#>
+}
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+#>
+
+/// <summary>
+///     The <see cref="StructuralRowIterator{<#= generics #>}"/> struct
+///     wraps the <see cref="StructuralRowEnumerator{<#= generics #>}"/> for using it in foreach loops.
+/// </summary>
+[SkipLocalsInit]
+public readonly ref struct StructuralRowIterator<<#= generics #>>
+{
+    private readonly StructuralChunk _chunk;
+
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralRowIterator{<#= generics #>}"/> struct.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/> whose rows are walked.</param>
+    internal StructuralRowIterator(StructuralChunk chunk)
+    {
+        _chunk = chunk;
+    }
+
+    /// <summary>
+    ///     Creates a new <see cref="StructuralRowEnumerator{<#= generics #>}"/>.
+    /// </summary>
+    /// <returns>The new <see cref="StructuralRowEnumerator{<#= generics #>}"/> instance.</returns>
+    [SkipLocalsInit]
+    public StructuralRowEnumerator<<#= generics #>> GetEnumerator()
+    {
+        return new StructuralRowEnumerator<<#= generics #>>(_chunk);
+    }
+}
+
+/// <summary>
+///     The <see cref="StructuralRowEnumerator{<#= generics #>}"/> struct
+///     walks the rows of a <see cref="StructuralChunk"/> like the <see cref="StructuralRowEnumerator"/>
+///     and carries the components <c><#= generics #></c> of a row over to the new row of its entity if the loop moved that entity.
+///     The tombstone counter of the archetype is read once per row, the carrying over is only looked at if it changed.
+/// </summary>
+[SkipLocalsInit]
+public ref struct StructuralRowEnumerator<<#= generics #>>
+{
+    // The state is kept in separate fields and not as a StructuralChunk. The JIT keeps the fields of a struct local in registers only if there are few of them,
+    // with a nested struct the row counter lived on the stack and every row of the loop paid for it.
+
+    /// <summary>
+    ///     The <see cref="World"/> of the pass.
+    /// </summary>
+    private readonly World _world;
+
+    /// <summary>
+    ///     The <see cref="Archetype"/> of the walked <see cref="Chunk"/>, its tombstone counter tells if the loop removed something.
+    /// </summary>
+    private readonly Archetype _archetype;
+
+    /// <summary>
+    ///     The index of the walked <see cref="Chunk"/> inside the <see cref="_archetype"/>.
+    /// </summary>
+    private readonly int _chunkIndex;
+
+    /// <summary>
+    ///     The row the enumerator is at.
+    /// </summary>
+    private nint _row;
+
+    /// <summary>
+    ///     The value of the tombstone counter the last carry over looked at, a different one means the loop removed something.
+    /// </summary>
+    private int _tombstonesHandled;
+
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralRowEnumerator{<#= generics #>}"/> struct.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/> whose rows are walked.</param>
+    internal StructuralRowEnumerator(StructuralChunk chunk)
+    {
+        _world = chunk.World;
+        _archetype = chunk.Archetype;
+        _chunkIndex = chunk.Index;
+        _row = chunk.RowCount;
+        _tombstonesHandled = _archetype.TombstoneCount;
+    }
+
+    /// <summary>
+    ///     The row the enumerator is at.
+    /// </summary>
+    public readonly nint Current
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _row;
+    }
+
+    /// <summary>
+    ///     Moves to the next row that was not removed, after carrying over the row that was visited last.
+    /// </summary>
+    /// <returns>True if there is one, otherwise false.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool MoveNext()
+    {
+        var tombstones = _archetype.TombstoneCount;
+        if (tombstones != _tombstonesHandled)
+        {
+            _tombstonesHandled = tombstones;
+            CarryOverVisitedRow(_world, _archetype, _chunkIndex, _row);
+        }
+
+        while (--_row >= 0)
+        {
+            if (tombstones == 0 || !_archetype.GetChunk(_chunkIndex).IsTombstone(_row))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Carries over the row that was visited last if the loop left it by a <c>break</c> or an exception.
+    ///     A foreach loop calls it on its own.
+    /// </summary>
+    public void Dispose()
+    {
+        var tombstones = _archetype.TombstoneCount;
+        if (tombstones != _tombstonesHandled)
+        {
+            _tombstonesHandled = tombstones;
+            CarryOverVisitedRow(_world, _archetype, _chunkIndex, _row);
+        }
+    }
+
+    /// <summary>
+    ///     Carries the visited row over, see <see cref="StructuralPass.CarryOver{<#= generics #>}(World, in StructuralChunk, nint)"/>.
+    ///     It is rarely needed and kept out of the loop on purpose. Inlining it made the loops of small jobs slower in the benchmarks,
+    ///     and it is static so that calling it does not expose the enumerator to the JIT as a whole.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> of the pass.</param>
+    /// <param name="archetype">The <see cref="Archetype"/> of the visited row.</param>
+    /// <param name="chunkIndex">The index of the <see cref="Chunk"/> of the visited row.</param>
+    /// <param name="row">The visited row.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CarryOverVisitedRow(World world, Archetype archetype, int chunkIndex, nint row)
+    {
+        var chunk = new StructuralChunk(world, archetype, chunkIndex);
+        StructuralPass.CarryOver<<#= generics #>>(world, in chunk, row);
+    }
+}
+<#
+    }
+#>

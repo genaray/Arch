@@ -1,0 +1,41 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+
+public readonly ref partial struct StructuralPass
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var copiesByRow = AppendCarryOverCopiesByRow(index);
+#>
+    /// <summary>
+    ///     Carries the last values of the components <c><#= generics #></c> of a visited row over into the row of its entity, if the loop moved that entity.
+    ///     The values are read from the visited row, so the loop does not have to hold any references.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> of the pass.</param>
+    /// <param name="chunk">The <see cref="StructuralChunk"/> of the visited row.</param>
+    /// <param name="row">The visited row.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void CarryOver<<#= generics #>>(World world, in StructuralChunk chunk, nint row)
+    {
+        ref var entityData = ref FindMovedEntity(world, in chunk, row, out var found);
+        if (!found)
+        {
+            return;
+        }
+
+        ref var visitedChunk = ref chunk.Chunk;
+        ref var newChunk = ref world.Archetypes.GetById(entityData.ArchetypeId).GetChunk(entityData.Slot.ChunkIndex);
+        var newRow = entityData.Slot.Index;
+        <#= Indent(copiesByRow, 8) #>
+    }
+
+<#
+    }
+#>
+}

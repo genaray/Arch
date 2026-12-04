@@ -1,17 +1,22 @@
-﻿using Arch.Samples;
+using Arch.Samples.Benchmark;
+using Arch.Samples.Showcase;
+using Arch.Samples.Simulation;
 
-// Info:
-// This sample demonstrates a example usage of `Arch`.
-// Especially a few different iteration techniques for entity iterations.
-// Its not a full demonstration of all features.
-// Hit "delete" to remove velocity from all entities.
+// Arch particle showcase.
+//
+// A few hundred thousand particles, all of them entities of an Arch world, simulated every frame by systems that use different parts of Arch:
+// queries with delegates, inline queries, parallel queries, SIMD over whole chunks and structural queries that create and destroy entities and change their components while they iterate.
+//
+//   dotnet run -c Release                       the interactive showcase, the controls are shown on the screen
+//   dotnet run -c Release -- --benchmark        the simulation without a window, prints how long its systems take
+//   dotnet run -c Release -- --benchmark 500000 the same with another amount of particles
 
-// Disclaimer:
-// You can spawn in to 1 million entities, then the performance starts dropping.
-// The bottleneck is not the ECS framework, it's actually the rendering (Monogame Spritebatch).
+if (args.Contains("--benchmark"))
+{
+    var particles = args.Select(argument => int.TryParse(argument, out var amount) ? amount : 0).FirstOrDefault(amount => amount > 0);
+    HeadlessBenchmark.Run(particles > 0 ? particles : SimulationSettings.InitialParticles);
+    return;
+}
 
-Console.WriteLine("Sample App starts...");
-using var game = new Game();
+using var game = new ShowcaseGame();
 game.Run();
-
-Environment.Exit(0);

@@ -1,0 +1,110 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+public partial class World
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var getFirstElement = AppendGetFirstComponentFrom(index, "chunk.Chunk.");
+        var getComponents = AppendGetComponentsFromFirst(index);
+        var insertParams = InsertGenericRefParams(index);
+#>
+    /// <summary>
+    ///     Calls a <see cref="ForEach{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(in QueryDescription, ForEach{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    /// <param name="description">The <see cref="QueryDescription"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ForEach{<#= generics #>}"/> delegate.</param>
+    public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEach<<#= generics #>> forEach)
+    {
+        StructuralQuery<<#= generics #>>(Query(in description), forEach);
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEach{<#= generics #>}"/> for every entity of a <see cref="Core.Query"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(Query, ForEach{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    ///     Skips the lookup of the <see cref="Core.Query"/>, which is useful if it is used often and kept.
+    /// </summary>
+    /// <param name="query">The <see cref="Core.Query"/> from <see cref="Query(in QueryDescription)"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ForEach{<#= generics #>}"/> delegate.</param>
+    public void StructuralQuery<<#= generics #>>(Query query, ForEach<<#= generics #>> forEach)
+    {
+        using var pass = BeginStructuralPass(query);
+        foreach (var chunk in pass.Chunks)
+        {
+            ForEachStructuralChunk<<#= generics #>>(chunk, forEach);
+        }
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEach{<#= generics #>}"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose, see <see cref="InlineStructuralQuery{T, <#= generics #>}(Query, ref T)"/>.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="forEach">The <see cref="ForEach{<#= generics #>}"/> delegate.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ForEachStructuralChunk<<#= generics #>>(StructuralChunk chunk, ForEach<<#= generics #>> forEach)
+    {
+        <#= Indent(getFirstElement, 8) #>
+        foreach (var entityIndex in chunk.Rows<<#= generics #>>())
+        {
+            <#= Indent(getComponents, 12) #>
+            forEach(<#= insertParams #>);
+        }
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEachWithEntity{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(in QueryDescription, ForEachWithEntity{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    /// <param name="description">The <see cref="QueryDescription"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ForEachWithEntity{<#= generics #>}"/> delegate.</param>
+    public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEachWithEntity<<#= generics #>> forEach)
+    {
+        StructuralQuery<<#= generics #>>(Query(in description), forEach);
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEachWithEntity{<#= generics #>}"/> for every entity of a <see cref="Core.Query"/>.
+    ///     Unlike <see cref="Query{<#= generics #>}(Query, ForEachWithEntity{<#= generics #>})"/> the delegate may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    ///     Skips the lookup of the <see cref="Core.Query"/>, which is useful if it is used often and kept.
+    /// </summary>
+    /// <param name="query">The <see cref="Core.Query"/> from <see cref="Query(in QueryDescription)"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ForEachWithEntity{<#= generics #>}"/> delegate.</param>
+    public void StructuralQuery<<#= generics #>>(Query query, ForEachWithEntity<<#= generics #>> forEach)
+    {
+        using var pass = BeginStructuralPass(query);
+        foreach (var chunk in pass.Chunks)
+        {
+            ForEachStructuralChunk<<#= generics #>>(chunk, forEach);
+        }
+    }
+
+    /// <summary>
+    ///     Calls a <see cref="ForEachWithEntity{<#= generics #>}"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose, see <see cref="InlineStructuralQuery{T, <#= generics #>}(Query, ref T)"/>.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="forEach">The <see cref="ForEachWithEntity{<#= generics #>}"/> delegate.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ForEachStructuralChunk<<#= generics #>>(StructuralChunk chunk, ForEachWithEntity<<#= generics #>> forEach)
+    {
+        ref var entityFirstElement = ref chunk.Chunk.Entity(0);
+        <#= Indent(getFirstElement, 8) #>
+        foreach (var entityIndex in chunk.Rows<<#= generics #>>())
+        {
+            var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
+            <#= Indent(getComponents, 12) #>
+            forEach(entity, <#= insertParams #>);
+        }
+    }
+
+<#
+    }
+#>
+}

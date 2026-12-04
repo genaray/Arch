@@ -613,8 +613,11 @@ public partial class Query : IEquatable<Query>
     [Pure]
     public int CountEntities()
     {
+        // Counting only reads the amount of alive entities, which is right during a structural pass, so it does not look for passes.
+        Match();
+
         var counter = 0;
-        foreach (var archetype in GetArchetypeIterator())
+        foreach (var archetype in new QueryArchetypeIterator(_matchingArchetypes.AsSpan()))
         {
             var entities = archetype.EntityCount;
             counter += entities;
@@ -680,6 +683,7 @@ public partial class Query : IEquatable<Query>
     public QueryArchetypeIterator GetArchetypeIterator()
     {
         Match();
+        ThrowIfAnyArchetypeIsInStructuralPass();
         return new QueryArchetypeIterator(_matchingArchetypes.AsSpan());
     }
 
@@ -690,6 +694,7 @@ public partial class Query : IEquatable<Query>
     public QueryChunkIterator GetChunkIterator()
     {
         Match();
+        ThrowIfAnyArchetypeIsInStructuralPass();
         return new QueryChunkIterator(_matchingArchetypes.AsSpan());
     }
 
@@ -700,6 +705,7 @@ public partial class Query : IEquatable<Query>
     public QueryChunkEnumerator GetEnumerator()
     {
         Match();
+        ThrowIfAnyArchetypeIsInStructuralPass();
         return new QueryChunkEnumerator(_matchingArchetypes.AsSpan());
     }
 

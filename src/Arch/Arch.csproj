@@ -269,6 +269,26 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineQuery.cs</LastGenOutput>
     </None>
+    <None Update="Templates\World.InlineStructuralQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.InlineStructuralQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\World.InlineStructuralEntityQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.InlineStructuralEntityQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\World.StructuralQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.StructuralQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\StructuralChunk.Rows.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>StructuralChunk.Rows.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\StructuralPass.GenericCarryOver.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>StructuralPass.GenericCarryOver.cs</LastGenOutput>
+    </None>
     <None Update="Templates\World.InlineQueryWithRef.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineQueryWithRef.cs</LastGenOutput>
@@ -284,6 +304,14 @@
     <None Update="Templates\World.InlineChunkQuery.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineChunkQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\World.ChunkQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.ChunkQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\ChunkForEach.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>ChunkForEach.cs</LastGenOutput>
     </None>
     <None Update="Templates\World.InlineParallelQuery.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
@@ -493,6 +521,31 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>World.InlineQuery.tt</DependentUpon>
     </Compile>
+    <Compile Update="Templates\World.InlineStructuralQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.InlineStructuralQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.InlineStructuralEntityQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.InlineStructuralEntityQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.StructuralQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.StructuralQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\StructuralChunk.Rows.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StructuralChunk.Rows.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\StructuralPass.GenericCarryOver.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StructuralPass.GenericCarryOver.tt</DependentUpon>
+    </Compile>
     <Compile Update="Templates\World.InlineQueryWithRef.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -522,6 +575,16 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>World.InlineChunkQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.ChunkQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.ChunkQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\ChunkForEach.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ChunkForEach.tt</DependentUpon>
     </Compile>
     <Compile Update="Templates\Entity.Add.cs">
       <AutoGen>True</AutoGen>
