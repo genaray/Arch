@@ -59,29 +59,51 @@ public partial class World
 
     /// <inheritdoc cref="InlineStructuralQuery{T}(in QueryDescription, ref T)"/>
     /// <param name="query">The <see cref="Core.Query"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="iForEach">The struct instance of the generic type being invoked.</param>
     public void InlineStructuralQuery<T>(Query query, ref T iForEach) where T : struct, IForEach
     {
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            ref var entityFirstElement = ref chunk.Chunk.Entity(0);
-            foreach (var entityIndex in chunk.Rows())
-            {
-                var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
-                iForEach.Update(entity);
-            }
+            InlineStructuralChunk(chunk, ref iForEach);
         }
     }
 
+    /// <summary>
+    ///     Calls the <see cref="IForEach"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose, see the generic <c>InlineStructuralChunk</c> methods.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="iForEach">The struct instance of the generic type being invoked.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void InlineStructuralChunk<T>(StructuralChunk chunk, ref T iForEach) where T : struct, IForEach
+    {
+        ref var entityFirstElement = ref chunk.Chunk.Entity(0);
+        foreach (var entityIndex in chunk.Rows())
+        {
+            var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
+            iForEach.Update(entity);
+        }
+    }
+
+    /// <summary>
+    ///     The <see cref="StructuralForEachJob"/> struct
+    ///     lets the <see cref="InlineStructuralQuery{T}(Query, ref T)"/> run a <see cref="ForEach"/> delegate.
+    /// </summary>
     private readonly struct StructuralForEachJob : IForEach
     {
         private readonly ForEach _forEach;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="StructuralForEachJob"/> struct.
+        /// </summary>
+        /// <param name="forEach">The <see cref="ForEach"/> delegate to call.</param>
         public StructuralForEachJob(ForEach forEach)
         {
             _forEach = forEach;
         }
 
+        /// <inheritdoc />
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Update(Entity entity)
         {

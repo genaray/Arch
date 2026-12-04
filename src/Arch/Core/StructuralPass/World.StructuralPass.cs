@@ -60,6 +60,12 @@ public partial class World
         ReturnToPool(archetypes);
     }
 
+    /// <summary>
+    ///     Checks if a <see cref="StructuralPass"/> is already iterating one of the archetypes.
+    /// </summary>
+    /// <param name="archetypes">The archetypes to check.</param>
+    /// <param name="archetypeCount">The amount of archetypes in <paramref name="archetypes"/>.</param>
+    /// <returns>True if one of them is in a pass, otherwise false.</returns>
     private static bool IsAnyInStructuralPass(Archetype[] archetypes, int archetypeCount)
     {
         for (var index = 0; index < archetypeCount; index++)
@@ -73,6 +79,10 @@ public partial class World
         return false;
     }
 
+    /// <summary>
+    ///     Returns the pooled array a <see cref="StructuralPass"/> iterated, see <see cref="Query.RentMatchingArchetypes"/>.
+    /// </summary>
+    /// <param name="archetypes">The pooled array.</param>
     private static void ReturnToPool(Archetype[] archetypes)
     {
         System.Buffers.ArrayPool<Archetype>.Shared.Return(archetypes, clearArray: true);

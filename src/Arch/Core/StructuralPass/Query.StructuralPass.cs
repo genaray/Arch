@@ -36,6 +36,11 @@ public partial class Query
         }
     }
 
+    /// <summary>
+    ///     Looks at every archetype this query matches and throws if one of them is iterated by a <see cref="StructuralPass"/>.
+    ///     Only called if any pass is running at all, see <see cref="ThrowIfAnyArchetypeIsInStructuralPass"/>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">An archetype this query matches is iterated by a <see cref="StructuralPass"/>.</exception>
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void ThrowIfAnyMatchingArchetypeIsInStructuralPass()
     {

@@ -10,6 +10,12 @@ namespace Arch.Core;
 /// </summary>
 public readonly partial struct StructuralChunk
 {
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralChunk"/> struct.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> the <see cref="Archetype"/> belongs to.</param>
+    /// <param name="archetype">The <see cref="Archetype"/> the <see cref="Chunk"/> belongs to.</param>
+    /// <param name="index">The index of the <see cref="Chunk"/> inside the <see cref="Archetype"/>.</param>
     internal StructuralChunk(World world, Archetype archetype, int index)
     {
         World = world;
@@ -42,7 +48,11 @@ public readonly partial struct StructuralChunk
     /// <summary>
     ///     The <see cref="Chunk"/> itself.
     /// </summary>
-    public ref Chunk Chunk => ref Archetype.GetChunk(Index);
+    public ref Chunk Chunk
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => ref Archetype.GetChunk(Index);
+    }
 
     /// <summary>
     ///     The rows to visit, from the last to the first one like the <see cref="EntityEnumerator"/> walks them.
@@ -74,6 +84,7 @@ public readonly partial struct StructuralChunk
     /// </summary>
     /// <param name="row">The row.</param>
     /// <returns>True if the entity was destroyed or moved to another archetype, otherwise false.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool IsRemoved(nint row)
     {
         return Chunk.IsTombstone(row);

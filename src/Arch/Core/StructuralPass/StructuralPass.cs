@@ -12,6 +12,22 @@ namespace Arch.Core;
 ///     Rows of the iterated archetypes are not shifted during the pass, the archetypes are closed up when it is disposed.
 ///     Queries and bulk operations over those archetypes throw until then, they would see the removed rows.
 /// </summary>
+/// <remarks>
+///     Most code does not need to handle a pass by hand, <c>World.StructuralQuery</c>, <c>World.InlineStructuralQuery</c> and <c>World.InlineStructuralEntityQuery</c> do it.
+///     Use <see cref="World.BeginStructuralPass(in QueryDescription)"/> for custom loops.
+///     <list type="bullet">
+///         <item>Walk the rows with <see cref="StructuralChunk.Rows()"/> or its overloads, they skip removed rows and carry values over, otherwise check <see cref="StructuralChunk.IsRemoved"/> yourself.</item>
+///         <item>
+///             A component that the job holds by <c>ref</c> and writes after it moved the entity reaches the entity again,
+///             but a <c>world.Set</c> on that component after the move is overwritten by the carried over value.
+///         </item>
+///         <item>A pass is not thread safe and must not be nested over the same archetypes, that throws.</item>
+///         <item>
+///             Keep the loop over the rows of a chunk in a method of its own and not in the one that owns the pass.
+///             The pass is disposed by a try-finally block, and the JIT then tends to keep the variables of a loop in the same method on the stack, which made loops up to 40 percent slower.
+///         </item>
+///     </list>
+/// </remarks>
 /// <example>
 ///     <code>
 ///     using var pass = world.BeginStructuralPass(in description);
@@ -27,10 +43,28 @@ namespace Arch.Core;
 /// </example>
 public readonly ref partial struct StructuralPass
 {
+    /// <summary>
+    ///     The <see cref="World"/> the pass runs in.
+    /// </summary>
     private readonly World _world;
+
+    /// <summary>
+    ///     The archetypes the pass iterates, a pooled array that is returned when the pass ends.
+    /// </summary>
     private readonly Archetype[] _archetypes;
+
+    /// <summary>
+    ///     The amount of archetypes in <see cref="_archetypes"/>, the array can be longer.
+    /// </summary>
     private readonly int _archetypeCount;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralPass"/> struct.
+    ///     The archetypes must already have begun the pass, see <see cref="World.BeginStructuralPass(Query)"/>.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> the pass runs in.</param>
+    /// <param name="archetypes">The archetypes to iterate, a pooled array.</param>
+    /// <param name="archetypeCount">The amount of archetypes in <paramref name="archetypes"/>.</param>
     internal StructuralPass(World world, Archetype[] archetypes, int archetypeCount)
     {
         _world = world;
@@ -110,6 +144,12 @@ public readonly ref struct StructuralChunkIterator
     private readonly Archetype[] _archetypes;
     private readonly int _archetypeCount;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralChunkIterator"/> struct.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> the pass runs in.</param>
+    /// <param name="archetypes">The archetypes to iterate.</param>
+    /// <param name="archetypeCount">The amount of archetypes in <paramref name="archetypes"/>.</param>
     internal StructuralChunkIterator(World world, Archetype[] archetypes, int archetypeCount)
     {
         _world = world;
@@ -141,6 +181,12 @@ public ref struct StructuralChunkEnumerator
     private int _archetypeIndex;
     private int _chunkIndex;
 
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="StructuralChunkEnumerator"/> struct.
+    /// </summary>
+    /// <param name="world">The <see cref="World"/> the pass runs in.</param>
+    /// <param name="archetypes">The archetypes to iterate.</param>
+    /// <param name="archetypeCount">The amount of archetypes in <paramref name="archetypes"/>.</param>
     internal StructuralChunkEnumerator(World world, Archetype[] archetypes, int archetypeCount)
     {
         _world = world;
@@ -175,6 +221,10 @@ public ref struct StructuralChunkEnumerator
         return false;
     }
 
+    /// <summary>
+    ///     Moves one chunk back, into the previous archetype if the current one has none left.
+    /// </summary>
+    /// <returns>True if there is a chunk, false if all archetypes are done.</returns>
     private bool MoveToNextChunk()
     {
         _chunkIndex--;

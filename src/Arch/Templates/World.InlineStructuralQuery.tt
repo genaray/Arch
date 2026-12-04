@@ -45,12 +45,25 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            <#= Indent(getFirstElement, 12) #>
-            foreach (var entityIndex in chunk.Rows<<#= generics #>>())
-            {
-                <#= Indent(getComponents, 16) #>
-                iForEach.Update(<#= insertParams #>);
-            }
+            InlineStructuralChunk<T, <#= generics #>>(chunk, ref iForEach);
+        }
+    }
+
+    /// <summary>
+    ///     Calls the <see cref="IForEach{<#= generics #>}"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose. Inlined into the method that owns the <see cref="StructuralPass"/>,
+    ///     which has a try-finally block, the JIT kept the loop's variables on the stack and the queries were up to 40 percent slower in the benchmarks.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="iForEach">The struct instance of the generic type being invoked.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void InlineStructuralChunk<T, <#= generics #>>(StructuralChunk chunk, ref T iForEach) where T : struct, IForEach<<#= generics #>>
+    {
+        <#= Indent(getFirstElement, 8) #>
+        foreach (var entityIndex in chunk.Rows<<#= generics #>>())
+        {
+            <#= Indent(getComponents, 12) #>
+            iForEach.Update(<#= insertParams #>);
         }
     }
 

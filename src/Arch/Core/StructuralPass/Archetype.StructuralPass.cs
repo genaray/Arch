@@ -8,6 +8,10 @@ namespace Arch.Core;
 /// </summary>
 public sealed partial class Archetype
 {
+    /// <summary>
+    ///     The <see cref="Slot"/>s of the rows removed since the pass began, in the order they were removed.
+    ///     They are closed up when the pass ends.
+    /// </summary>
     private readonly List<Slot> _tombstones = new();
 
     /// <summary>
@@ -81,6 +85,7 @@ public sealed partial class Archetype
     /// <summary>
     ///     Closes up the archetype: tombstones at its end are cut off, all others are filled with the last entity.
     /// </summary>
+    /// <param name="entityInfo">The <see cref="EntityInfoStorage"/> that knows where the entities of this archetype are, it learns about the entities that moved.</param>
     private void CloseTombstones(EntityInfoStorage entityInfo)
     {
         foreach (var tombstone in _tombstones)
@@ -99,6 +104,11 @@ public sealed partial class Archetype
         TombstoneCount = 0;
     }
 
+    /// <summary>
+    ///     Checks if a <see cref="Slot"/> is still inside the rows the archetype uses, which is not the case if its row was cut off.
+    /// </summary>
+    /// <param name="slot">The <see cref="Slot"/>.</param>
+    /// <returns>True if the row is in use, otherwise false.</returns>
     private bool IsWithinUsedRows(Slot slot)
     {
         return slot.ChunkIndex < Count || (slot.ChunkIndex == Count && slot.Index < CurrentChunk.Count);
@@ -119,6 +129,8 @@ public sealed partial class Archetype
     /// <summary>
     ///     Moves the last entity of the archetype into the row of a tombstone, which makes the row alive again.
     /// </summary>
+    /// <param name="tombstone">The <see cref="Slot"/> of the tombstone.</param>
+    /// <param name="entityInfo">The <see cref="EntityInfoStorage"/> that is told where the moved entity lives now.</param>
     private void FillWithLastEntity(Slot tombstone, EntityInfoStorage entityInfo)
     {
         ref var tombstoneChunk = ref GetChunk(tombstone.ChunkIndex);
@@ -130,6 +142,9 @@ public sealed partial class Archetype
         ReleaseLastChunkIfEmpty();
     }
 
+    /// <summary>
+    ///     Gives up the last <see cref="Chunk"/> of the archetype if it has no rows left, unless it is the only one.
+    /// </summary>
     private void ReleaseLastChunkIfEmpty()
     {
         if (CurrentChunk.Count == 0 && Count > 0)

@@ -45,15 +45,24 @@ public partial class World
         InlineStructuralEntityQuery<StructuralForEachWithEntityJob<<#= generics #>>, <#= generics #>>(query, ref job);
     }
 
+    /// <summary>
+    ///     The <see cref="StructuralForEachJob{<#= generics #>}"/> struct
+    ///     lets <see cref="InlineStructuralQuery{T, <#= generics #>}(Query, ref T)"/> run a <see cref="ForEach{<#= generics #>}"/> delegate.
+    /// </summary>
     private readonly struct StructuralForEachJob<<#= generics #>> : IForEach<<#= generics #>>
     {
         private readonly ForEach<<#= generics #>> _forEach;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="StructuralForEachJob{<#= generics #>}"/> struct.
+        /// </summary>
+        /// <param name="forEach">The <see cref="ForEach{<#= generics #>}"/> delegate to call.</param>
         public StructuralForEachJob(ForEach<<#= generics #>> forEach)
         {
             _forEach = forEach;
         }
 
+        /// <inheritdoc />
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Update(<#= refParameters #>)
         {
@@ -61,15 +70,24 @@ public partial class World
         }
     }
 
+    /// <summary>
+    ///     The <see cref="StructuralForEachWithEntityJob{<#= generics #>}"/> struct
+    ///     lets <see cref="InlineStructuralEntityQuery{T, <#= generics #>}(Query, ref T)"/> run a <see cref="ForEachWithEntity{<#= generics #>}"/> delegate.
+    /// </summary>
     private readonly struct StructuralForEachWithEntityJob<<#= generics #>> : IForEachWithEntity<<#= generics #>>
     {
         private readonly ForEachWithEntity<<#= generics #>> _forEach;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="StructuralForEachWithEntityJob{<#= generics #>}"/> struct.
+        /// </summary>
+        /// <param name="forEach">The <see cref="ForEachWithEntity{<#= generics #>}"/> delegate to call.</param>
         public StructuralForEachWithEntityJob(ForEachWithEntity<<#= generics #>> forEach)
         {
             _forEach = forEach;
         }
 
+        /// <inheritdoc />
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Update(Entity entity, <#= refParameters #>)
         {

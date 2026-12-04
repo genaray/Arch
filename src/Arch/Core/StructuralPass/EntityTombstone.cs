@@ -45,6 +45,12 @@ internal static class EntityTombstone
         return FlipId(in marked);
     }
 
+    /// <summary>
+    ///     Flips the id of an <see cref="Entity"/> between its alive and its marked form, flipping twice gives the original.
+    ///     The bitwise complement is used because it maps non negative ids to negative ones and back, without losing any id.
+    /// </summary>
+    /// <param name="entity">The <see cref="Entity"/>.</param>
+    /// <returns>The <see cref="Entity"/> with the flipped id.</returns>
     private static Entity FlipId(in Entity entity)
     {
 #if PURE_ECS
