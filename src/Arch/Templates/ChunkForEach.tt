@@ -1,0 +1,23 @@
+<#@ template language="C#" #>
+<#@ output extension=".cs" #>
+<#@ import namespace="System.Text" #>
+<#@ include file="Helpers.ttinclude" #>
+
+using System;
+
+namespace Arch.Core;
+<#
+for (var index = 1; index <= Amount; index++)
+{
+    var generics = AppendGenerics(index);
+    var parameters = AppendSpanParameters(index);
+#>
+
+/// <summary>
+///     The <see cref="ChunkForEach{<#= generics #>}"/> delegate is called by <see cref="World"/>.Query once for each <see cref="Chunk"/> with entities,
+///     with the components of all its entities as <see cref="Span{T}"/>s. Allows to process whole chunks, for example with SIMD.
+/// </summary>
+public delegate void ChunkForEach<<#= generics #>>(<#= parameters #>);
+<#
+}
+#>

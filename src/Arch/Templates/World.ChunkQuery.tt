@@ -1,0 +1,51 @@
+<#@ template language="C#" #>
+<#@ output extension=".cs" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+using System;
+
+namespace Arch.Core;
+public partial class World
+{
+<#
+    for (var index = 1; index <= Amount; index++)
+    {
+        var generics = AppendGenerics(index);
+        var usedSpans = AppendUsedSpans(index);
+#>
+    /// <summary>
+    ///     Searches all matching <see cref="Chunk"/>s by a <see cref="QueryDescription"/> and calls the <see cref="ChunkForEach{<#= generics #>}"/> once for each,
+    ///     with the components of its entities as <see cref="Span{T}"/>s. Allows to process whole chunks, for example with SIMD.
+    /// </summary>
+    /// <param name="description">The <see cref="QueryDescription"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ChunkForEach{<#= generics #>}"/> delegate.</param>
+    public void Query<<#= generics #>>(in QueryDescription description, ChunkForEach<<#= generics #>> forEach)
+    {
+        Query<<#= generics #>>(Query(in description), forEach);
+    }
+
+    /// <summary>
+    ///     Searches all matching <see cref="Chunk"/>s of a <see cref="Core.Query"/> and calls the <see cref="ChunkForEach{<#= generics #>}"/> once for each,
+    ///     with the components of its entities as <see cref="Span{T}"/>s. Skips the lookup of the <see cref="Core.Query"/>, which is useful if it is used often and kept.
+    /// </summary>
+    /// <param name="query">The <see cref="Core.Query"/> from <see cref="Query(in QueryDescription)"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    /// <param name="forEach">The <see cref="ChunkForEach{<#= generics #>}"/> delegate.</param>
+    public void Query<<#= generics #>>(Query query, ChunkForEach<<#= generics #>> forEach)
+    {
+        foreach (ref var chunk in query)
+        {
+            if (chunk.Count == 0)
+            {
+                continue;
+            }
+
+            forEach(<#= usedSpans #>);
+        }
+    }
+
+<#
+    }
+#>
+}
