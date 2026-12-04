@@ -12,6 +12,10 @@ internal static class EntityTombstone
     ///     Checks if a row was marked as removed.
     ///     Alive entities always have a non negative id, marking flips it to a negative one.
     /// </summary>
+    /// <remarks>
+    ///     <see cref="Entity.Null"/> has the id -1, which is also what the entity with the id 0 turns into when it is marked.
+    ///     That is no conflict, because a row never holds <see cref="Entity.Null"/>, but it is why this method must only be used on rows.
+    /// </remarks>
     /// <param name="entity">The <see cref="Entity"/> stored in the row.</param>
     /// <returns>True if the row was removed during a <see cref="StructuralPass"/>, otherwise false.</returns>
     public static bool IsMarked(in Entity entity)
@@ -26,6 +30,7 @@ internal static class EntityTombstone
     /// <returns>The marker to store in its row.</returns>
     public static Entity Mark(in Entity entity)
     {
+        Debug.Assert(!IsMarked(in entity), "The row is already marked as removed.");
         return FlipId(in entity);
     }
 
@@ -36,6 +41,7 @@ internal static class EntityTombstone
     /// <returns>The <see cref="Entity"/> that left.</returns>
     public static Entity Restore(in Entity marked)
     {
+        Debug.Assert(IsMarked(in marked), "Only marked rows can be restored.");
         return FlipId(in marked);
     }
 

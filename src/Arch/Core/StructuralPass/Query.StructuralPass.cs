@@ -30,7 +30,7 @@ public partial class Query
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ThrowIfAnyArchetypeIsInStructuralPass()
     {
-        if (_allArchetypes.RunningStructuralPasses != 0)
+        if (_allArchetypes.HasRunningStructuralPass)
         {
             ThrowIfAnyMatchingArchetypeIsInStructuralPass();
         }

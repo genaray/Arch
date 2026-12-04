@@ -281,6 +281,14 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.StructuralQuery.cs</LastGenOutput>
     </None>
+    <None Update="Templates\StructuralChunk.Rows.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>StructuralChunk.Rows.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\StructuralPass.GenericCarryOver.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>StructuralPass.GenericCarryOver.cs</LastGenOutput>
+    </None>
     <None Update="Templates\World.InlineQueryWithRef.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineQueryWithRef.cs</LastGenOutput>
@@ -519,6 +527,16 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>World.StructuralQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\StructuralChunk.Rows.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StructuralChunk.Rows.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\StructuralPass.GenericCarryOver.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StructuralPass.GenericCarryOver.tt</DependentUpon>
     </Compile>
     <Compile Update="Templates\World.InlineQueryWithRef.cs">
       <AutoGen>True</AutoGen>

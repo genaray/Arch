@@ -13,7 +13,6 @@ public partial class World
         var getFirstElement = AppendGetFirstComponentFrom(index, "chunk.Chunk.");
         var getComponents = AppendGetComponentsFromFirst(index);
         var insertParams = InsertGenericRefParams(index);
-        var carryOver = AppendCarryOverCalls(index);
 #>
     /// <summary>
     ///     Calls an <see cref="IForEachWithEntity{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
@@ -30,33 +29,13 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var entityFirstElement = ref chunk.Chunk.Entity(0);
             <#= Indent(getFirstElement, 12) #>
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<<#= generics #>>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
                 <#= Indent(getComponents, 16) #>
                 iForEach.Update(entity, <#= insertParams #>);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        <#= Indent(carryOver, 24) #>
-                    }
-                }
             }
         }
     }

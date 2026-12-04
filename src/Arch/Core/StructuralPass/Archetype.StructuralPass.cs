@@ -16,14 +16,9 @@ public sealed partial class Archetype
     internal bool IsInStructuralPass { get; private set; }
 
     /// <summary>
-    ///     The index of the last <see cref="Chunk"/> in use when the pass began, the pass visits no chunks after it.
+    ///     How far the archetype reached when the current <see cref="StructuralPass"/> began, the pass visits nothing behind it.
     /// </summary>
-    internal int PassLastChunkIndex { get; private set; }
-
-    /// <summary>
-    ///     The amount of rows the last <see cref="Chunk"/> had when the pass began, entities added during the pass are not visited.
-    /// </summary>
-    internal int PassLastChunkRowCount { get; private set; }
+    internal PassSnapshot Snapshot { get; private set; }
 
     /// <summary>
     ///     The amount of rows removed since the pass began, which are not closed up yet.
@@ -39,8 +34,7 @@ public sealed partial class Archetype
         Debug.Assert(!IsInStructuralPass, "Structural passes over the same archetype can not be nested.");
 
         IsInStructuralPass = true;
-        PassLastChunkIndex = Count;
-        PassLastChunkRowCount = CurrentChunk.Count;
+        Snapshot = new PassSnapshot(Count, CurrentChunk.Count);
     }
 
     /// <summary>
@@ -60,18 +54,7 @@ public sealed partial class Archetype
     /// <returns>The amount of rows, including removed ones.</returns>
     internal int RowsToVisitIn(int chunkIndex)
     {
-        return chunkIndex == PassLastChunkIndex ? PassLastChunkRowCount : GetChunk(chunkIndex).Count;
-    }
-
-    /// <summary>
-    ///     Checks if a row was removed during the pass.
-    /// </summary>
-    /// <param name="chunkIndex">The index of the <see cref="Chunk"/>.</param>
-    /// <param name="row">The row inside the <see cref="Chunk"/>.</param>
-    /// <returns>True if the row is a tombstone, otherwise false.</returns>
-    internal bool IsTombstone(int chunkIndex, int row)
-    {
-        return EntityTombstone.IsMarked(GetChunk(chunkIndex).Entity(row));
+        return chunkIndex == Snapshot.LastChunkIndex ? Snapshot.LastChunkRowCount : GetChunk(chunkIndex).Count;
     }
 
     /// <summary>
@@ -126,7 +109,7 @@ public sealed partial class Archetype
     /// </summary>
     private void TrimTrailingTombstones()
     {
-        while (CurrentChunk.Count > 0 && EntityTombstone.IsMarked(CurrentChunk.Entity(CurrentChunk.Count - 1)))
+        while (CurrentChunk.Count > 0 && CurrentChunk.IsTombstone(CurrentChunk.Count - 1))
         {
             CurrentChunk.Count--;
             ReleaseLastChunkIfEmpty();
@@ -138,9 +121,9 @@ public sealed partial class Archetype
     /// </summary>
     private void FillWithLastEntity(Slot tombstone, EntityInfoStorage entityInfo)
     {
-        Debug.Assert(EntityTombstone.IsMarked(GetChunk(tombstone.ChunkIndex).Entity(tombstone.Index)), "Only tombstones can be filled.");
-
         ref var tombstoneChunk = ref GetChunk(tombstone.ChunkIndex);
+        Debug.Assert(tombstoneChunk.IsTombstone(tombstone.Index), "Only tombstones can be filled.");
+
         var movedEntityId = tombstoneChunk.Transfer(tombstone.Index, ref CurrentChunk);
 
         entityInfo.Move(movedEntityId, tombstone);
@@ -155,3 +138,12 @@ public sealed partial class Archetype
         }
     }
 }
+
+/// <summary>
+///     The <see cref="PassSnapshot"/> struct
+///     remembers how far an <see cref="Archetype"/> reached when a <see cref="StructuralPass"/> began.
+///     Entities that are added during the pass end up behind it and are not visited by it.
+/// </summary>
+/// <param name="LastChunkIndex">The index of the last <see cref="Chunk"/> in use.</param>
+/// <param name="LastChunkRowCount">The amount of rows the last <see cref="Chunk"/> had, removed ones included.</param>
+internal readonly record struct PassSnapshot(int LastChunkIndex, int LastChunkRowCount);

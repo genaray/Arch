@@ -17,34 +17,13 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -64,37 +43,15 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -114,40 +71,17 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -167,43 +101,19 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
             ref var t3FirstElement = ref chunk.Chunk.GetFirst<T3>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
                 ref var t3Component = ref Unsafe.Add(ref t3FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -223,23 +133,14 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
             ref var t3FirstElement = ref chunk.Chunk.GetFirst<T3>();
             ref var t4FirstElement = ref chunk.Chunk.GetFirst<T4>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -247,22 +148,6 @@ public partial class World
                 ref var t4Component = ref Unsafe.Add(ref t4FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -282,8 +167,6 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
@@ -291,15 +174,8 @@ public partial class World
             ref var t4FirstElement = ref chunk.Chunk.GetFirst<T4>();
             ref var t5FirstElement = ref chunk.Chunk.GetFirst<T5>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4, T5>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -308,23 +184,6 @@ public partial class World
                 ref var t5Component = ref Unsafe.Add(ref t5FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t5Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -344,8 +203,6 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
@@ -354,15 +211,8 @@ public partial class World
             ref var t5FirstElement = ref chunk.Chunk.GetFirst<T5>();
             ref var t6FirstElement = ref chunk.Chunk.GetFirst<T6>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4, T5, T6>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -372,24 +222,6 @@ public partial class World
                 ref var t6Component = ref Unsafe.Add(ref t6FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t5Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t6Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -409,8 +241,6 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
@@ -420,15 +250,8 @@ public partial class World
             ref var t6FirstElement = ref chunk.Chunk.GetFirst<T6>();
             ref var t7FirstElement = ref chunk.Chunk.GetFirst<T7>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4, T5, T6, T7>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -439,25 +262,6 @@ public partial class World
                 ref var t7Component = ref Unsafe.Add(ref t7FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component,ref t7Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t5Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t6Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t7Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -477,8 +281,6 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
@@ -489,15 +291,8 @@ public partial class World
             ref var t7FirstElement = ref chunk.Chunk.GetFirst<T7>();
             ref var t8FirstElement = ref chunk.Chunk.GetFirst<T8>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4, T5, T6, T7, T8>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -509,26 +304,6 @@ public partial class World
                 ref var t8Component = ref Unsafe.Add(ref t8FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component,ref t7Component,ref t8Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t5Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t6Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t7Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t8Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }
@@ -548,8 +323,6 @@ public partial class World
         using var pass = BeginStructuralPass(query);
         foreach (var chunk in pass.Chunks)
         {
-            var archetype = chunk.Archetype;
-            var tombstonesHandled = archetype.TombstoneCount;
             ref var t0FirstElement = ref chunk.Chunk.GetFirst<T0>();
             ref var t1FirstElement = ref chunk.Chunk.GetFirst<T1>();
             ref var t2FirstElement = ref chunk.Chunk.GetFirst<T2>();
@@ -561,15 +334,8 @@ public partial class World
             ref var t8FirstElement = ref chunk.Chunk.GetFirst<T8>();
             ref var t9FirstElement = ref chunk.Chunk.GetFirst<T9>();
             
-            // The rows are walked by hand and not with chunk.Rows: that enumerator reads the tombstone count again for every row,
-            // which is measurably slower for small jobs. Rows that were removed are only looked up once the archetype has any.
-            for (var entityIndex = (nint)chunk.RowCount - 1; entityIndex >= 0; entityIndex--)
+            foreach (var entityIndex in chunk.Rows<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>())
             {
-                if (tombstonesHandled != 0 && archetype.IsTombstone(chunk.Index, (int)entityIndex))
-                {
-                    continue;
-                }
-
                 ref var t0Component = ref Unsafe.Add(ref t0FirstElement, entityIndex);
                 ref var t1Component = ref Unsafe.Add(ref t1FirstElement, entityIndex);
                 ref var t2Component = ref Unsafe.Add(ref t2FirstElement, entityIndex);
@@ -582,27 +348,6 @@ public partial class World
                 ref var t9Component = ref Unsafe.Add(ref t9FirstElement, entityIndex);
                 
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component,ref t7Component,ref t8Component,ref t9Component);
-
-                // Only look at the entity again if something was removed, that is rare and costs nothing otherwise.
-                if (archetype.TombstoneCount != tombstonesHandled)
-                {
-                    tombstonesHandled = archetype.TombstoneCount;
-                    if (TryGetNewLocation(in chunk, (int)entityIndex, out var newArchetype, out var newSlot))
-                    {
-                        ref var newChunk = ref newArchetype.GetChunk(newSlot.ChunkIndex);
-                        CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t1Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t2Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t3Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t4Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t5Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t6Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t7Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t8Component, ref newChunk, newSlot.Index);
-                        CarryOver(ref t9Component, ref newChunk, newSlot.Index);
-                        
-                    }
-                }
             }
         }
     }

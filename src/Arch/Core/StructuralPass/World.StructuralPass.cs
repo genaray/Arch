@@ -1,5 +1,9 @@
 namespace Arch.Core;
 
+/// <summary>
+///     The structural pass part of the <see cref="World"/>:
+///     beginning and ending a <see cref="StructuralPass"/>.
+/// </summary>
 public partial class World
 {
     /// <summary>
@@ -36,66 +40,24 @@ public partial class World
             archetypes[index].BeginStructuralPass();
         }
 
-        Archetypes.RunningStructuralPasses++;
+        Archetypes.OnStructuralPassBegan();
         return new StructuralPass(this, archetypes, archetypeCount);
     }
 
     /// <summary>
     ///     Ends a <see cref="StructuralPass"/>, which closes up the archetypes it iterated.
     /// </summary>
+    /// <param name="archetypes">The archetypes the pass iterated.</param>
+    /// <param name="archetypeCount">The amount of archetypes in <paramref name="archetypes"/>.</param>
     internal void EndStructuralPass(Archetype[] archetypes, int archetypeCount)
     {
-        Archetypes.RunningStructuralPasses--;
+        Archetypes.OnStructuralPassEnded();
         for (var index = 0; index < archetypeCount; index++)
         {
             archetypes[index].EndStructuralPass(EntityInfo);
         }
 
         ReturnToPool(archetypes);
-    }
-
-    /// <summary>
-    ///     Finds where an <see cref="Entity"/> went that was removed from its row during a <see cref="StructuralPass"/>.
-    /// </summary>
-    /// <param name="chunk">The <see cref="StructuralChunk"/> of the removed row.</param>
-    /// <param name="row">The removed row.</param>
-    /// <param name="destination">The <see cref="Archetype"/> the entity is in now.</param>
-    /// <param name="slot">The <see cref="Slot"/> of the entity in <paramref name="destination"/>.</param>
-    /// <returns>True if the row was removed and its entity still exists, false if it was not removed or destroyed.</returns>
-    internal bool TryGetNewLocation(in StructuralChunk chunk, int row, out Archetype destination, out Slot slot)
-    {
-        var marker = chunk.Chunk.Entity(row);
-        if (!EntityTombstone.IsMarked(in marker))
-        {
-            destination = null!;
-            slot = default;
-            return false;
-        }
-
-        var entity = EntityTombstone.Restore(in marker);
-        if (!IsAlive(entity))
-        {
-            destination = null!;
-            slot = default;
-            return false;
-        }
-
-        ref var entityData = ref EntityInfo.GetEntityData(entity.Id);
-        destination = Archetypes.GetById(entityData.ArchetypeId);
-        slot = entityData.Slot;
-        return true;
-    }
-
-    /// <summary>
-    ///     Writes the last value of a component a job held a reference to into the new row of the entity it visited.
-    ///     Components the entity does not have anymore are skipped.
-    /// </summary>
-    private static void CarryOver<T>(ref T value, ref Chunk destination, int row)
-    {
-        if (destination.Has<T>())
-        {
-            destination.Get<T>(row) = value;
-        }
     }
 
     private static bool IsAnyInStructuralPass(Archetype[] archetypes, int archetypeCount)

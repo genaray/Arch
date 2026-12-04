@@ -188,25 +188,29 @@
     }
 
     /// <summary>
-    ///     Carries the last values of the components a job held references to over into the new row of the entity it visited.
+    ///     Writes the last values of the components of the visited row into the row of the entity it was moved to, reading them from the visited row.
     ///     <example>
     ///         <code>
-    ///             CarryOver(ref t0Component, ref newChunk, newSlot.Index);
-    ///             CarryOver(ref t1Component, ref newChunk, newSlot.Index);
+    ///             if (newChunk.Has&lt;T0&gt;()) { newChunk.Copy(newRow, in visitedChunk.Get&lt;T0&gt;(row)); }
+    ///             if (newChunk.Has&lt;T1&gt;()) { newChunk.Copy(newRow, in visitedChunk.Get&lt;T1&gt;(row)); }
     ///             ...
     ///         </code>
     ///     </example>
     /// </summary>
     /// <param name="amount"></param>
     /// <returns></returns>
-    public static StringBuilder AppendCarryOverCalls(int amount)
+    public static StringBuilder AppendCarryOverCopiesByRow(int amount)
     {
         var sb = new StringBuilder();
         for (var localIndex = 0; localIndex < amount; localIndex++)
         {
-            sb.AppendLine($"CarryOver(ref t{localIndex}Component, ref newChunk, newSlot.Index);");
+            sb.AppendLine($"if (newChunk.Has<T{localIndex}>())");
+            sb.AppendLine("{");
+            sb.AppendLine($"    newChunk.Copy(newRow, in visitedChunk.Get<T{localIndex}>(row));");
+            sb.AppendLine("}");
         }
 
         return sb;
     }
+
 #>

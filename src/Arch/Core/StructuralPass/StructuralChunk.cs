@@ -5,15 +5,23 @@ namespace Arch.Core;
 ///     is one <see cref="Chunk"/> of an <see cref="Archetype"/> as a <see cref="StructuralPass"/> sees it.
 ///     It knows how many rows the pass has to visit and re-reads the <see cref="Chunk"/> on every access,
 ///     because structural changes inside the pass can reallocate the chunks of an archetype.
+///     Its rows are walked with <see cref="Rows()"/> or, if the loop writes components by <c>ref</c>, with <c>Rows&lt;T0, T1, ...&gt;()</c>
+///     or, for any amount of components, with <see cref="Rows(ReadOnlySpan{ComponentType})"/>.
 /// </summary>
-public readonly struct StructuralChunk
+public readonly partial struct StructuralChunk
 {
-    internal StructuralChunk(Archetype archetype, int index)
+    internal StructuralChunk(World world, Archetype archetype, int index)
     {
+        World = world;
         Archetype = archetype;
         Index = index;
         RowCount = archetype.RowsToVisitIn(index);
     }
+
+    /// <summary>
+    ///     The <see cref="World"/> the <see cref="Archetype"/> belongs to.
+    /// </summary>
+    internal World World { get; }
 
     /// <summary>
     ///     The <see cref="Archetype"/> the <see cref="Chunk"/> belongs to.
@@ -37,80 +45,37 @@ public readonly struct StructuralChunk
     public ref Chunk Chunk => ref Archetype.GetChunk(Index);
 
     /// <summary>
-    ///     The rows to visit, from the last to the first one, without the rows removed during the pass.
+    ///     The rows to visit, from the last to the first one like the <see cref="EntityEnumerator"/> walks them.
+    ///     Rows whose entity was destroyed or moved to another archetype during the pass are skipped.
+    ///     Use <c>Rows&lt;T0, T1, ...&gt;()</c> if the loop moves the entity it visits and keeps writing to components it holds references to.
     /// </summary>
-    public StructuralRowIterator Rows => new(Archetype, Index, RowCount);
-}
-
-/// <summary>
-///     The <see cref="StructuralRowIterator"/> struct
-///     wraps the <see cref="StructuralRowEnumerator"/> for using it in foreach loops.
-/// </summary>
-public readonly struct StructuralRowIterator
-{
-    private readonly Archetype _archetype;
-    private readonly int _chunkIndex;
-    private readonly int _rowCount;
-
-    internal StructuralRowIterator(Archetype archetype, int chunkIndex, int rowCount)
+    /// <returns>The <see cref="StructuralRowIterator"/>.</returns>
+    public StructuralRowIterator Rows()
     {
-        _archetype = archetype;
-        _chunkIndex = chunkIndex;
-        _rowCount = rowCount;
+        return new StructuralRowIterator(this, default);
     }
 
     /// <summary>
-    ///     Creates a new <see cref="StructuralRowEnumerator"/>.
+    ///     The rows to visit, like <see cref="Rows()"/>, for a loop that writes components of the given types and may move the entity it visits.
+    ///     The last values of those components are carried over to the entity's new row when the enumerator moves on or is disposed.
+    ///     It is not limited to a fixed amount of components like <c>Rows&lt;T0, T1, ...&gt;()</c>, but looks the components up at runtime, which is slower.
+    ///     Meant for generated code, keep the types in a static array.
     /// </summary>
-    /// <returns>The new <see cref="StructuralRowEnumerator"/> instance.</returns>
-    public StructuralRowEnumerator GetEnumerator()
+    /// <param name="carriedTypes">The <see cref="ComponentType"/>s of the components to carry over.</param>
+    /// <returns>The <see cref="StructuralRowIterator"/>.</returns>
+    public StructuralRowIterator Rows(ReadOnlySpan<ComponentType> carriedTypes)
     {
-        return new StructuralRowEnumerator(_archetype, _chunkIndex, _rowCount);
-    }
-}
-
-/// <summary>
-///     The <see cref="StructuralRowEnumerator"/> struct
-///     walks the rows of a <see cref="StructuralChunk"/> from the last to the first one and skips rows that were removed during the pass.
-///     Removed rows are only looked up once the archetype has any, so a pass that changes nothing never reads the entities.
-/// </summary>
-public struct StructuralRowEnumerator
-{
-    private readonly Archetype _archetype;
-    private readonly int _chunkIndex;
-    private nint _row;
-
-    internal StructuralRowEnumerator(Archetype archetype, int chunkIndex, int rowCount)
-    {
-        _archetype = archetype;
-        _chunkIndex = chunkIndex;
-        _row = rowCount;
+        return new StructuralRowIterator(this, carriedTypes);
     }
 
     /// <summary>
-    ///     The row the enumerator is at.
+    ///     Checks if the entity of a row was removed during the pass, such a row must not be visited.
+    ///     The enumerators of <see cref="Rows()"/> do that on their own.
     /// </summary>
-    public nint Current
+    /// <param name="row">The row.</param>
+    /// <returns>True if the entity was destroyed or moved to another archetype, otherwise false.</returns>
+    public bool IsRemoved(nint row)
     {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _row;
-    }
-
-    /// <summary>
-    ///     Moves to the next row that is not removed.
-    /// </summary>
-    /// <returns>True if there is one, otherwise false.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool MoveNext()
-    {
-        while (--_row >= 0)
-        {
-            if (_archetype.TombstoneCount == 0 || !_archetype.IsTombstone(_chunkIndex, (int)_row))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return Chunk.IsTombstone(row);
     }
 }

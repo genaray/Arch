@@ -129,9 +129,36 @@ public class Archetypes : IDisposable
 
     /// <summary>
     ///     How many <see cref="StructuralPass"/>es are running over archetypes of the world right now.
+    /// </summary>
+    private int _runningStructuralPasses;
+
+    /// <summary>
+    ///     If any <see cref="StructuralPass"/> is running.
     ///     Queries read it to find out cheaply whether they have to look for archetypes that are in a pass.
     /// </summary>
-    internal int RunningStructuralPasses;
+    internal bool HasRunningStructuralPass
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _runningStructuralPasses != 0;
+    }
+
+    /// <summary>
+    ///     Counts a <see cref="StructuralPass"/> that began.
+    /// </summary>
+    internal void OnStructuralPassBegan()
+    {
+        _runningStructuralPasses++;
+    }
+
+    /// <summary>
+    ///     Counts a <see cref="StructuralPass"/> that ended.
+    ///     A pass ends once, disposing it a second time would end another one.
+    /// </summary>
+    internal void OnStructuralPassEnded()
+    {
+        Debug.Assert(_runningStructuralPasses > 0, "A structural pass ended that was not running, was it disposed twice?");
+        _runningStructuralPasses--;
+    }
 
     /// <summary>
     ///     The cached hashcode.
