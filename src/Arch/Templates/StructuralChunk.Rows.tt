@@ -1,0 +1,131 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ include file="Helpers.ttinclude" #>
+
+namespace Arch.Core;
+
+public readonly partial struct StructuralChunk
+{
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+#>
+    /// <summary>
+    ///     The rows to visit, like <see cref="Rows()"/>, for a loop that writes <c><#= generics #></c> by <c>ref</c>.
+    ///     If the loop moves the entity of a row, for example by adding a component, the last values of those components are carried over to the entity's new row.
+    ///     That happens when the enumerator moves on or is disposed, so the loop does not have to do anything for it.
+    /// </summary>
+    /// <returns>The <see cref="StructuralRowIterator{<#= generics #>}"/>.</returns>
+    public StructuralRowIterator<<#= generics #>> Rows<<#= generics #>>()
+    {
+        return new StructuralRowIterator<<#= generics #>>(this);
+    }
+
+<#
+    }
+#>
+}
+<#
+    for (var index = 1; index <= StructuralAmount; index++)
+    {
+        var generics = AppendGenerics(index);
+#>
+
+/// <summary>
+///     The <see cref="StructuralRowIterator{<#= generics #>}"/> struct
+///     wraps the <see cref="StructuralRowEnumerator{<#= generics #>}"/> for using it in foreach loops.
+/// </summary>
+[SkipLocalsInit]
+public readonly ref struct StructuralRowIterator<<#= generics #>>
+{
+    private readonly StructuralChunk _chunk;
+
+    internal StructuralRowIterator(StructuralChunk chunk)
+    {
+        _chunk = chunk;
+    }
+
+    /// <summary>
+    ///     Creates a new <see cref="StructuralRowEnumerator{<#= generics #>}"/>.
+    /// </summary>
+    /// <returns>The new <see cref="StructuralRowEnumerator{<#= generics #>}"/> instance.</returns>
+    [SkipLocalsInit]
+    public StructuralRowEnumerator<<#= generics #>> GetEnumerator()
+    {
+        return new StructuralRowEnumerator<<#= generics #>>(_chunk);
+    }
+}
+
+/// <summary>
+///     The <see cref="StructuralRowEnumerator{<#= generics #>}"/> struct
+///     walks the rows of a <see cref="StructuralChunk"/> like the <see cref="StructuralRowEnumerator"/>
+///     and carries the components <c><#= generics #></c> of a row over to the new row of its entity if the loop moved that entity.
+///     The tombstone counter of the archetype is read once per row, the carrying over is only looked at if it changed.
+/// </summary>
+[SkipLocalsInit]
+public ref struct StructuralRowEnumerator<<#= generics #>>
+{
+    private readonly StructuralChunk _chunk;
+    private nint _row;
+    private int _tombstonesHandled;
+
+    internal StructuralRowEnumerator(StructuralChunk chunk)
+    {
+        _chunk = chunk;
+        _row = chunk.RowCount;
+        _tombstonesHandled = chunk.Archetype.TombstoneCount;
+    }
+
+    /// <summary>
+    ///     The row the enumerator is at.
+    /// </summary>
+    public readonly nint Current
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _row;
+    }
+
+    /// <summary>
+    ///     Moves to the next row that was not removed, after carrying over the row that was visited last.
+    /// </summary>
+    /// <returns>True if there is one, otherwise false.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool MoveNext()
+    {
+        var tombstones = _chunk.Archetype.TombstoneCount;
+        if (tombstones != _tombstonesHandled)
+        {
+            _tombstonesHandled = tombstones;
+            StructuralPass.CarryOver<<#= generics #>>(_chunk.World, in _chunk, _row);
+        }
+
+        while (--_row >= 0)
+        {
+            if (tombstones == 0 || !_chunk.IsRemoved(_row))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Carries over the row that was visited last if the loop left it by a <c>break</c> or an exception.
+    ///     A foreach loop calls it on its own.
+    /// </summary>
+    public void Dispose()
+    {
+        var tombstones = _chunk.Archetype.TombstoneCount;
+        if (tombstones != _tombstonesHandled)
+        {
+            _tombstonesHandled = tombstones;
+            StructuralPass.CarryOver<<#= generics #>>(_chunk.World, in _chunk, _row);
+        }
+    }
+}
+<#
+    }
+#>
