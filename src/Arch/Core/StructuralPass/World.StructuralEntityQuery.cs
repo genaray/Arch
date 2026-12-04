@@ -22,8 +22,28 @@ public partial class World
     /// <param name="forEach">The <see cref="ForEach"/> delegate.</param>
     public void StructuralQuery(Query query, ForEach forEach)
     {
-        var job = new StructuralForEachJob(forEach);
-        InlineStructuralQuery(query, ref job);
+        using var pass = BeginStructuralPass(query);
+        foreach (var chunk in pass.Chunks)
+        {
+            ForEachStructuralChunk(chunk, forEach);
+        }
+    }
+
+    /// <summary>
+    ///     Calls the <see cref="ForEach"/> for every row of a <see cref="StructuralChunk"/> that was not removed.
+    ///     The loop over the rows is kept in its own method on purpose, see the generic <c>ForEachStructuralChunk</c> methods.
+    /// </summary>
+    /// <param name="chunk">The <see cref="StructuralChunk"/>.</param>
+    /// <param name="forEach">The <see cref="ForEach"/> delegate.</param>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ForEachStructuralChunk(StructuralChunk chunk, ForEach forEach)
+    {
+        ref var entityFirstElement = ref chunk.Chunk.Entity(0);
+        foreach (var entityIndex in chunk.Rows())
+        {
+            var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
+            forEach(entity);
+        }
     }
 
     /// <summary>
@@ -83,31 +103,6 @@ public partial class World
         {
             var entity = Unsafe.Add(ref entityFirstElement, entityIndex);
             iForEach.Update(entity);
-        }
-    }
-
-    /// <summary>
-    ///     The <see cref="StructuralForEachJob"/> struct
-    ///     lets the <see cref="InlineStructuralQuery{T}(Query, ref T)"/> run a <see cref="ForEach"/> delegate.
-    /// </summary>
-    private readonly struct StructuralForEachJob : IForEach
-    {
-        private readonly ForEach _forEach;
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="StructuralForEachJob"/> struct.
-        /// </summary>
-        /// <param name="forEach">The <see cref="ForEach"/> delegate to call.</param>
-        public StructuralForEachJob(ForEach forEach)
-        {
-            _forEach = forEach;
-        }
-
-        /// <inheritdoc />
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public void Update(Entity entity)
-        {
-            _forEach(entity);
         }
     }
 }
