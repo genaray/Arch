@@ -20,6 +20,27 @@ public partial class World
         spans.Length -= 2;
 #>
     /// <summary>
+    ///     Searches all matching <see cref="Chunk"/>s by a <see cref="QueryDescription"/> and calls a new <see cref="IChunkForEach{<#= generics #>}"/> struct once for each,
+    ///     with the components of its entities as <see cref="Span{T}"/>s. Inlines the call and allows to process whole chunks, for example with SIMD.
+    /// </summary>
+    /// <param name="description">The <see cref="QueryDescription"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    public void InlineChunkQuery<T, <#= generics #>>(in QueryDescription description) where T : struct, IChunkForEach<<#= generics #>>
+    {
+        InlineChunkQuery<T, <#= generics #>>(Query(in description));
+    }
+
+    /// <summary>
+    ///     Searches all matching <see cref="Chunk"/>s of a <see cref="Core.Query"/> and calls a new <see cref="IChunkForEach{<#= generics #>}"/> struct once for each,
+    ///     with the components of its entities as <see cref="Span{T}"/>s. Inlines the call and allows to process whole chunks, for example with SIMD.
+    /// </summary>
+    /// <param name="query">The <see cref="Core.Query"/> from <see cref="Query(in QueryDescription)"/> which specifies the <see cref="Entity"/>s for which to search.</param>
+    public void InlineChunkQuery<T, <#= generics #>>(Query query) where T : struct, IChunkForEach<<#= generics #>>
+    {
+        var iChunkForEach = new T();
+        InlineChunkQuery<T, <#= generics #>>(query, ref iChunkForEach);
+    }
+
+    /// <summary>
     ///     Searches all matching <see cref="Chunk"/>s by a <see cref="QueryDescription"/> and calls the <see cref="IChunkForEach{<#= generics #>}"/> struct once for each,
     ///     with the components of its entities as <see cref="Span{T}"/>s. Inlines the call and allows to process whole chunks, for example with SIMD.
     /// </summary>

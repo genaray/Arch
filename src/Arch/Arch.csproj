@@ -305,6 +305,14 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineChunkQuery.cs</LastGenOutput>
     </None>
+    <None Update="Templates\World.ChunkQuery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>World.ChunkQuery.cs</LastGenOutput>
+    </None>
+    <None Update="Templates\ChunkForEach.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>ChunkForEach.cs</LastGenOutput>
+    </None>
     <None Update="Templates\World.InlineParallelQuery.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>World.InlineParallelQuery.cs</LastGenOutput>
@@ -567,6 +575,16 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>World.InlineChunkQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\World.ChunkQuery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>World.ChunkQuery.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Templates\ChunkForEach.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ChunkForEach.tt</DependentUpon>
     </Compile>
     <Compile Update="Templates\Entity.Add.cs">
       <AutoGen>True</AutoGen>

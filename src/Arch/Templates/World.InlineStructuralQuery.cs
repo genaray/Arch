@@ -3,6 +3,22 @@ namespace Arch.Core;
 public partial class World
 {
     /// <summary>
+    ///     Calls a new <see cref="IForEach{T0}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0>(in QueryDescription description) where T : struct, IForEach<T0>
+    {
+        InlineStructuralQuery<T, T0>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0>(Query query) where T : struct, IForEach<T0>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{T0}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, T0}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>
@@ -26,6 +42,22 @@ public partial class World
                 iForEach.Update(ref t0Component);
             }
         }
+    }
+
+    /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1>(in QueryDescription description) where T : struct, IForEach<T0, T1>
+    {
+        InlineStructuralQuery<T, T0, T1>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1>(Query query) where T : struct, IForEach<T0, T1>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1>(query, ref iForEach);
     }
 
     /// <summary>
@@ -57,6 +89,22 @@ public partial class World
     }
 
     /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2>
+    {
+        InlineStructuralQuery<T, T0, T1, T2>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2>(Query query) where T : struct, IForEach<T0, T1, T2>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{T0, T1, T2}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, T0, T1, T2}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>
@@ -84,6 +132,22 @@ public partial class World
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component);
             }
         }
+    }
+
+    /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3>(Query query) where T : struct, IForEach<T0, T1, T2, T3>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3>(query, ref iForEach);
     }
 
     /// <summary>
@@ -119,6 +183,22 @@ public partial class World
     }
 
     /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{T0, T1, T2, T3, T4}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>
@@ -150,6 +230,22 @@ public partial class World
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component);
             }
         }
+    }
+
+    /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4, T5}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4, T5>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4, T5}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4, T5>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5>(query, ref iForEach);
     }
 
     /// <summary>
@@ -189,6 +285,22 @@ public partial class World
     }
 
     /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4, T5, T6}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>
@@ -224,6 +336,22 @@ public partial class World
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component);
             }
         }
+    }
+
+    /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6, T7}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6, T7}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4, T5, T6, T7}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7>(query, ref iForEach);
     }
 
     /// <summary>
@@ -267,6 +395,22 @@ public partial class World
     }
 
     /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6, T7, T8}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6, T7, T8}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4, T5, T6, T7, T8}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6, T7, T8}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6, T7, T8}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>
@@ -306,6 +450,22 @@ public partial class World
                 iForEach.Update(ref t0Component,ref t1Component,ref t2Component,ref t3Component,ref t4Component,ref t5Component,ref t6Component,ref t7Component,ref t8Component);
             }
         }
+    }
+
+    /// <summary>
+    ///     Calls a new <see cref="IForEach{T0, T1, T2, T3, T4, T5, T6, T7, T8, T9}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(in QueryDescription description) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
+    {
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query query) where T : struct, IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(query, ref iForEach);
     }
 
     /// <summary>

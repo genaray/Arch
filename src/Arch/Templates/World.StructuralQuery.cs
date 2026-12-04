@@ -8,8 +8,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0>(in QueryDescription description, ForEach<T0> forEach)
     {
+        StructuralQuery<T0>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0}(in QueryDescription, ForEach{T0})"/>
+    public void StructuralQuery<T0>(Query query, ForEach<T0> forEach)
+    {
         var job = new StructuralForEachJob<T0>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0>, T0>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0>, T0>(query, ref job);
     }
 
     /// <summary>
@@ -18,8 +24,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0>(in QueryDescription description, ForEachWithEntity<T0> forEach)
     {
+        StructuralQuery<T0>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0}(in QueryDescription, ForEachWithEntity{T0})"/>
+    public void StructuralQuery<T0>(Query query, ForEachWithEntity<T0> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0>, T0>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0>, T0>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0> : IForEach<T0>
@@ -60,8 +72,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1>(in QueryDescription description, ForEach<T0, T1> forEach)
     {
+        StructuralQuery<T0, T1>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1}(in QueryDescription, ForEach{T0, T1})"/>
+    public void StructuralQuery<T0, T1>(Query query, ForEach<T0, T1> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1>, T0, T1>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1>, T0, T1>(query, ref job);
     }
 
     /// <summary>
@@ -70,8 +88,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1>(in QueryDescription description, ForEachWithEntity<T0, T1> forEach)
     {
+        StructuralQuery<T0, T1>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1}(in QueryDescription, ForEachWithEntity{T0, T1})"/>
+    public void StructuralQuery<T0, T1>(Query query, ForEachWithEntity<T0, T1> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1>, T0, T1>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1>, T0, T1>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1> : IForEach<T0, T1>
@@ -112,8 +136,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2>(in QueryDescription description, ForEach<T0, T1, T2> forEach)
     {
+        StructuralQuery<T0, T1, T2>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2}(in QueryDescription, ForEach{T0, T1, T2})"/>
+    public void StructuralQuery<T0, T1, T2>(Query query, ForEach<T0, T1, T2> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2>, T0, T1, T2>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2>, T0, T1, T2>(query, ref job);
     }
 
     /// <summary>
@@ -122,8 +152,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2>(in QueryDescription description, ForEachWithEntity<T0, T1, T2> forEach)
     {
+        StructuralQuery<T0, T1, T2>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2}(in QueryDescription, ForEachWithEntity{T0, T1, T2})"/>
+    public void StructuralQuery<T0, T1, T2>(Query query, ForEachWithEntity<T0, T1, T2> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2>, T0, T1, T2>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2>, T0, T1, T2>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2> : IForEach<T0, T1, T2>
@@ -164,8 +200,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3>(in QueryDescription description, ForEach<T0, T1, T2, T3> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3}(in QueryDescription, ForEach{T0, T1, T2, T3})"/>
+    public void StructuralQuery<T0, T1, T2, T3>(Query query, ForEach<T0, T1, T2, T3> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3>, T0, T1, T2, T3>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3>, T0, T1, T2, T3>(query, ref job);
     }
 
     /// <summary>
@@ -174,8 +216,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3})"/>
+    public void StructuralQuery<T0, T1, T2, T3>(Query query, ForEachWithEntity<T0, T1, T2, T3> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3>, T0, T1, T2, T3>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3>, T0, T1, T2, T3>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3> : IForEach<T0, T1, T2, T3>
@@ -216,8 +264,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4}(in QueryDescription, ForEach{T0, T1, T2, T3, T4})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4>(Query query, ForEach<T0, T1, T2, T3, T4> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4>, T0, T1, T2, T3, T4>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4>, T0, T1, T2, T3, T4>(query, ref job);
     }
 
     /// <summary>
@@ -226,8 +280,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4>, T0, T1, T2, T3, T4>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4>, T0, T1, T2, T3, T4>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4> : IForEach<T0, T1, T2, T3, T4>
@@ -268,8 +328,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4, T5> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5}(in QueryDescription, ForEach{T0, T1, T2, T3, T4, T5})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5>(Query query, ForEach<T0, T1, T2, T3, T4, T5> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4, T5>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5>, T0, T1, T2, T3, T4, T5>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5>, T0, T1, T2, T3, T4, T5>(query, ref job);
     }
 
     /// <summary>
@@ -278,8 +344,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4, T5> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4, T5})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4, T5> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5>, T0, T1, T2, T3, T4, T5>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5>, T0, T1, T2, T3, T4, T5>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4, T5> : IForEach<T0, T1, T2, T3, T4, T5>
@@ -320,8 +392,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4, T5, T6> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6}(in QueryDescription, ForEach{T0, T1, T2, T3, T4, T5, T6})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(Query query, ForEach<T0, T1, T2, T3, T4, T5, T6> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6>, T0, T1, T2, T3, T4, T5, T6>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6>, T0, T1, T2, T3, T4, T5, T6>(query, ref job);
     }
 
     /// <summary>
@@ -330,8 +408,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4, T5, T6})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6>, T0, T1, T2, T3, T4, T5, T6>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6>, T0, T1, T2, T3, T4, T5, T6>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6> : IForEach<T0, T1, T2, T3, T4, T5, T6>
@@ -372,8 +456,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4, T5, T6, T7> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7}(in QueryDescription, ForEach{T0, T1, T2, T3, T4, T5, T6, T7})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(Query query, ForEach<T0, T1, T2, T3, T4, T5, T6, T7> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7>, T0, T1, T2, T3, T4, T5, T6, T7>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7>, T0, T1, T2, T3, T4, T5, T6, T7>(query, ref job);
     }
 
     /// <summary>
@@ -382,8 +472,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4, T5, T6, T7})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7>, T0, T1, T2, T3, T4, T5, T6, T7>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7>, T0, T1, T2, T3, T4, T5, T6, T7>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7> : IForEach<T0, T1, T2, T3, T4, T5, T6, T7>
@@ -424,8 +520,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7, T8}(in QueryDescription, ForEach{T0, T1, T2, T3, T4, T5, T6, T7, T8})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query query, ForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>, T0, T1, T2, T3, T4, T5, T6, T7, T8>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>, T0, T1, T2, T3, T4, T5, T6, T7, T8>(query, ref job);
     }
 
     /// <summary>
@@ -434,8 +536,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7, T8> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7, T8}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4, T5, T6, T7, T8})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7, T8> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>, T0, T1, T2, T3, T4, T5, T6, T7, T8>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8>, T0, T1, T2, T3, T4, T5, T6, T7, T8>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8> : IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8>
@@ -476,8 +584,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(in QueryDescription description, ForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7, T8, T9}(in QueryDescription, ForEach{T0, T1, T2, T3, T4, T5, T6, T7, T8, T9})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query query, ForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> forEach)
+    {
         var job = new StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(query, ref job);
     }
 
     /// <summary>
@@ -486,8 +600,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(in QueryDescription description, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> forEach)
     {
+        StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{T0, T1, T2, T3, T4, T5, T6, T7, T8, T9}(in QueryDescription, ForEachWithEntity{T0, T1, T2, T3, T4, T5, T6, T7, T8, T9})"/>
+    public void StructuralQuery<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(Query query, ForEachWithEntity<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> : IForEach<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>

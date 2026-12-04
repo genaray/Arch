@@ -15,6 +15,22 @@ public partial class World
         var insertParams = InsertGenericRefParams(index);
 #>
     /// <summary>
+    ///     Calls a new <see cref="IForEach{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
+    ///     Unlike <see cref="InlineQuery{T, <#= generics #>}(in QueryDescription)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
+    /// </summary>
+    public void InlineStructuralQuery<T, <#= generics #>>(in QueryDescription description) where T : struct, IForEach<<#= generics #>>
+    {
+        InlineStructuralQuery<T, <#= generics #>>(Query(in description));
+    }
+
+    /// <inheritdoc cref="InlineStructuralQuery{T, <#= generics #>}(in QueryDescription)"/>
+    public void InlineStructuralQuery<T, <#= generics #>>(Query query) where T : struct, IForEach<<#= generics #>>
+    {
+        var iForEach = new T();
+        InlineStructuralQuery<T, <#= generics #>>(query, ref iForEach);
+    }
+
+    /// <summary>
     ///     Calls an <see cref="IForEach{<#= generics #>}"/> for every entity that matches the <see cref="QueryDescription"/>.
     ///     Unlike <see cref="InlineQuery{T, <#= generics #>}(in QueryDescription, ref T)"/> the job may add, remove and destroy any entities, see <see cref="StructuralPass"/>.
     /// </summary>

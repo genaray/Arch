@@ -19,8 +19,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEach<<#= generics #>> forEach)
     {
+        StructuralQuery<<#= generics #>>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{<#= generics #>}(in QueryDescription, ForEach{<#= generics #>})"/>
+    public void StructuralQuery<<#= generics #>>(Query query, ForEach<<#= generics #>> forEach)
+    {
         var job = new StructuralForEachJob<<#= generics #>>(forEach);
-        InlineStructuralQuery<StructuralForEachJob<<#= generics #>>, <#= generics #>>(in description, ref job);
+        InlineStructuralQuery<StructuralForEachJob<<#= generics #>>, <#= generics #>>(query, ref job);
     }
 
     /// <summary>
@@ -29,8 +35,14 @@ public partial class World
     /// </summary>
     public void StructuralQuery<<#= generics #>>(in QueryDescription description, ForEachWithEntity<<#= generics #>> forEach)
     {
+        StructuralQuery<<#= generics #>>(Query(in description), forEach);
+    }
+
+    /// <inheritdoc cref="StructuralQuery{<#= generics #>}(in QueryDescription, ForEachWithEntity{<#= generics #>})"/>
+    public void StructuralQuery<<#= generics #>>(Query query, ForEachWithEntity<<#= generics #>> forEach)
+    {
         var job = new StructuralForEachWithEntityJob<<#= generics #>>(forEach);
-        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<<#= generics #>>, <#= generics #>>(in description, ref job);
+        InlineStructuralEntityQuery<StructuralForEachWithEntityJob<<#= generics #>>, <#= generics #>>(query, ref job);
     }
 
     private readonly struct StructuralForEachJob<<#= generics #>> : IForEach<<#= generics #>>

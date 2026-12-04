@@ -213,4 +213,46 @@
         return sb;
     }
 
+    /// <summary>
+    ///     Lists the components of a chunk as span parameters.
+    ///     <example>
+    ///         <code>
+    ///             Span&lt;T0&gt; t0Span, Span&lt;T1&gt; t1Span,...
+    ///         </code>
+    ///     </example>
+    /// </summary>
+    /// <param name="amount"></param>
+    /// <returns></returns>
+    public string AppendSpanParameters(int amount)
+    {
+        var sb = new StringBuilder();
+        for (var i = 0; i < amount; i++)
+        {
+            if (i > 0) sb.Append(", ");
+            sb.Append($"Span<T{i}> t{i}Span");
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>
+    ///     Lists the used spans of the components of a chunk as arguments.
+    ///     <example>
+    ///         <code>
+    ///             chunk.GetUsedSpan&lt;T0&gt;(), chunk.GetUsedSpan&lt;T1&gt;(),...
+    ///         </code>
+    ///     </example>
+    /// </summary>
+    /// <param name="amount"></param>
+    /// <returns></returns>
+    public string AppendUsedSpans(int amount)
+    {
+        var sb = new StringBuilder();
+        for (var i = 0; i < amount; i++)
+        {
+            if (i > 0) sb.Append(", ");
+            sb.Append($"chunk.GetUsedSpan<T{i}>()");
+        }
+        return sb.ToString();
+    }
+
 #>
