@@ -7,11 +7,11 @@
 
 # Arch ECS
 
-A high-performance C# based Archetype & Chunks [Entity Component System](https://www.wikiwand.com/en/Entity_component_system) (ECS) for game development and data-oriented programming.     
+Arch is a high-performance C# [Entity Component System](https://www.wikiwand.com/en/Entity_component_system) (ECS) for games, simulations and data-oriented applications. It combines **top-tier query performance, efficient memory growth and a bare-minimum core**, with optional extensions for systems and tooling.
 
-- 🏎️ **_FAST_** > Cache-friendly archetypes and configurable chunks, allocation-free query iteration, and fast bulk operations.
-- 🚀 **_FASTEST_** > The fastest C# ECS for entity creation and bulk structural changes among the libraries in our [documented comparison](https://arch-ecs.gitbook.io/arch/misc/comparison), with competitive SIMD iteration. See the results, configurations and trade-offs!
-- 🤏 **_BARE MINIMUM_** >  Not bloated, it's small and only provides the essentials for you! 
+- 🏎️ **_FAST QUERIES_** > Among the fastest C# ECS libraries for optimized queries, with inline, chunk, SIMD and parallel options. See the [query performance comparison](https://arch-ecs.gitbook.io/arch/misc/comparison#iterating-entities).
+- 🚀 **_FASTEST_** > The fastest C# ECS for entity creation and bulk structural changes among the libraries in our [documented comparison](https://arch-ecs.gitbook.io/arch/misc/comparison).
+- 🤏 **_BARE MINIMUM_** > A focused core for entities, components and queries. Add systems, persistence, inspectors and other tools only when you need them.
 - ☕️ **_SIMPLE_** >  Promotes a clean, minimal, and self-explanatory API that is simple by design. Check out the [Documentation](https://arch-ecs.gitbook.io/arch)!
 - 💪 _**MAINTAINED**_ > It's actively being worked on, maintained, and comes along several [Extensions](https://github.com/genaray/Arch.Extended)! 
 - 🚢 _**SUPPORT**_ > Targets .NET Standard 2.1, .NET 6, .NET 8 and .NET 10, with integration options for Unity, Godot and other C# projects!
@@ -21,7 +21,7 @@ Download the [package](https://www.nuget.org/packages/Arch/), get started today 
 dotnet add package Arch --version 3.2.0
 ```
 
-# ⏩ Quickstart
+## ⏩ Quickstart
 
 Install the package in a C# console project, then replace `Program.cs` with this example. It creates an entity and updates its position with a query.
 
@@ -49,19 +49,17 @@ public record struct Velocity(float Dx, float Dy);
 > [!NOTE]
 > Explore [query techniques](https://arch-ecs.gitbook.io/arch/documentation/optimizations/query-techniques), the non-generic API and more in the [documentation](https://arch-ecs.gitbook.io/arch)!
 
-# 💡 Highlights
+## 💡 Highlights
 
-This is all you need to know, with this little knowledge you are already able to bring your worlds to life.  
-However, if you want to take a closer look at Arch's features and performance techniques, check out the [Wiki](https://arch-ecs.gitbook.io/arch)! 
-There's more to explore, for example...
+Arch combines a small API with direct control over how data is stored and processed. Explore the [documentation](https://arch-ecs.gitbook.io/arch) for the core API and optional tools.
 
-## 🤝 Our promise
+### 🤝 Our promise
 - [x] Bare minimum - No overengineering, no abstracted hidden costs
-- [x] Incredibly fast and efficient
+- [x] Top-tier queries, fast structural operations and configurable memory layout
 - [x] Is actively maintained and developed
 - [x] Grateful for every contribution 
 
-## 🚀 Features
+### 🚀 Features
 - [x] Archetypes with configurable chunks (16KB by default) for your massive worlds
 - [x] Incredibly small Entity size
 - [x] Optional `Pure-ECS` for maximum performance and efficiency
@@ -77,7 +75,7 @@ There's more to explore, for example...
 - [x] Monogame, Unity, Godot Integration guides
 - And much more... 
 
-# 🧩 Extensions
+## 🧩 Extensions
 
 Arch has some extensions that add more features and tools. Among them for example : 
 - 🛠️ **_[Arch.Extended](https://github.com/genaray/Arch.Extended)_** >  Adds a set of tools and features to save boilerplate code!
@@ -88,49 +86,51 @@ Arch has some extensions that add more features and tools. Among them for exampl
 - 🔎 *_[Zinc-Framework](https://github.com/zinc-framework)_* > A small but fine engine framework which is based on Arch and also has its own source generator to define entities declaratively!
 - ❓ **_Your Tool-Library?_** > If you develop more tools and features for Arch, let us know and we'll list them here!
 
-# 🚀 Performance
-**Arch is the fastest C# ECS for entity creation and bulk structural changes among the libraries in our [published comparison](https://arch-ecs.gitbook.io/arch/misc/comparison).** Configurable chunks also provide competitive iteration performance and control over world growth and unused storage.
+## 🚀 Performance
+**Top-tier query performance with a bare-minimum core.** Arch combines dense archetype/chunk storage, allocation-free query iteration and optional higher-level tools into a strong all-round choice for performance-driven C# projects.
 
-The comparison covers Friflo, Frent, DefaultEcs and Svelto.ECS, including the operations where other libraries lead. Read the [benchmark details and reproduction commands](https://arch-ecs.gitbook.io/arch/misc/benchmarks) for the measured versions, APIs and configurations.
+In the recorded single-threaded SIMD test with 100,000 entities, Arch's chunk loop measured **10.5 µs**, compared with **10.1 µs for Frent** and **11.2 µs for Friflo**. See the [query comparison](https://arch-ecs.gitbook.io/arch/misc/comparison#iterating-entities) for larger worlds, chunk-size effects and other query APIs.
 
-# 📖 [Documentation](https://arch-ecs.gitbook.io/arch)
+Arch also leads entity creation and bulk structural changes among the libraries in the [published comparison](https://arch-ecs.gitbook.io/arch/misc/comparison). Read the [benchmark details](https://arch-ecs.gitbook.io/arch/misc/benchmarks) for the measured versions, configurations and reproduction commands.
+
+## 📖 [Documentation](https://arch-ecs.gitbook.io/arch)
 Were we able to convince you? If so, let's get started. 
 We have prepared a whole wiki to explain all the important aspects and provide examples. 
 Click here for the [documentation](https://arch-ecs.gitbook.io/arch)!
 
-# 💻 Projects using Arch
+## 💻 Projects using Arch
 Arch is already used in some projects, for a more detailed look, take a look at the [wiki](https://github.com/genaray/Arch/wiki/Projects-using-Arch)!
 
-## [Cubetory](https://store.steampowered.com/app/3027060/Cubetory/?l=english)
+### [Cubetory](https://store.steampowered.com/app/3027060/Cubetory/?l=english)
 Build a huge factory on a tiny island! Resources are scarce and unique - tweak and optimize everything for peak efficiency. Start with simple painted cubes, unlock tons of upgrades, and scale up to complex production chains. No enemies, just satisfying spaghetti.
 Try it out!
 
 ![Ingame screenshot](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3027060/f77d8037940b2bbac31045222880a008d48b845e/header.jpg?t=1776101330)
 
-## [Trailblazers](https://store.steampowered.com/app/2671300/Trailblazers_Into_the_March/)
+### [Trailblazers](https://store.steampowered.com/app/2671300/Trailblazers_Into_the_March/)
 Embark on a thrilling adventure in this roguelite colony-sim strategy game. Command your Landship in tactical battles, care for a crew composed of all sorts of characters, shape your home, manage resources, and lead expeditions into the March. Discover what lies at its heart... and in yours.
 Try it out!
 
 ![Ingame screenshot](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2671300/2511db054028da06b49304c148ef51f851646d44/header.jpg?t=1793875077)
 
-## [Hivetide](https://store.steampowered.com/app/5201750/Hivetide/)
+### [Hivetide](https://store.steampowered.com/app/5201750/Hivetide/)
 Build your defenses and face the tide. Hivetide is a mix of tower defense and real-time strategy where each bullet counts.
 Try it out!
 
 ![Ingame screenshot](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5201750/f1f29b89c9d0dc597e48bef3d327fd64ac8ae6f9/header.jpg?t=1793866094)
 
-## [Decentraland Unity Client](https://github.com/decentraland/unity-explorer)
+### [Decentraland Unity Client](https://github.com/decentraland/unity-explorer)
 Unity Explorer is the official desktop client implementation for Decentraland 2.0, allowing users to explore and interact with the Decentraland metaverse using Unity. This desktop client delivers a smoother, more immersive experience compared to the previous web-based version, setting the foundation for Decentraland's future expansion!
 Try it out!
 
 ![Ingame screenshot](https://blog.thisiselevation.com/hubfs/Decentraland-Hero.jpg)
 
-## [EquilibriumEngine-CSharp](https://github.com/clibequilibrium/EquilibriumEngine-CSharp)
+### [EquilibriumEngine-CSharp](https://github.com/clibequilibrium/EquilibriumEngine-CSharp)
 Equilibrium Engine is a data-oriented C# game engine that takes advantage of ECS pattern followed by Hot-Reloading of your libraries which allows you to quickly iterate on different aspects of your projects.
 
 ![Equilibrium Engine screenshot](https://raw.githubusercontent.com/clibequilibrium/EquilibriumEngine-CSharp/master/docs/home.png)
 
-# Contributors
+## Contributors
 <a href="https://github.com/genaray/Arch/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=genaray/Arch" />
 </a>
