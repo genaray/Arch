@@ -15,7 +15,7 @@ Arch is a high-performance C# [Entity Component System](https://www.wikiwand.com
 - ☕️ **_SIMPLE_** >  Promotes a clean, minimal, and self-explanatory API that is simple by design. Check out the [Documentation](https://arch-ecs.gitbook.io/arch)!
 - 💪 _**MAINTAINED**_ > It's actively being worked on, maintained, and comes along several [Extensions](https://github.com/genaray/Arch.Extended)! 
 - 🚢 _**SUPPORT**_ > Targets .NET Standard 2.1, .NET 6, .NET 8 and .NET 10, with integration options for Unity, Godot and other C# projects!
-- ⚔️ _ **Proven**_ > Battle proven entity component system already used in commercial Projects!
+- ⚔️ _**Proven**_ > Battle proven entity component system already used in commercial Projects!
 
 Download the [package](https://www.nuget.org/packages/Arch/), get started today and join the [Discord](https://discord.gg/htc8tX3NxZ)!
 ```console
