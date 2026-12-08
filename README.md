@@ -10,7 +10,7 @@
 Arch is a high-performance C# [Entity Component System](https://www.wikiwand.com/en/Entity_component_system) (ECS) for games, simulations and data-oriented applications. It combines **top-tier query performance, efficient memory growth and a bare-minimum core**, with optional extensions for systems and tooling.
 
 - 🏎️ **_FAST QUERIES_** > Among the fastest C# ECS libraries for optimized queries, with inline, chunk, SIMD and parallel options. See the [query performance comparison](https://arch-ecs.gitbook.io/arch/misc/comparison#iterating-entities).
-- 🚀 **_FASTEST_** > The fastest C# ECS for entity creation and bulk structural changes among the libraries in our [documented comparison](https://arch-ecs.gitbook.io/arch/misc/comparison).
+- 🚀 **_FASTEST_** > The fastest C# ECS for entity creation and bulk structural changes among the libraries in our [C# ECS comparison](https://arch-ecs.gitbook.io/arch/misc/comparison).
 - 🤏 **_BARE MINIMUM_** > A focused core for entities, components and queries. Add systems, persistence, inspectors and other tools only when you need them.
 - ☕️ **_SIMPLE_** >  Promotes a clean, minimal, and self-explanatory API that is simple by design. Check out the [Documentation](https://arch-ecs.gitbook.io/arch)!
 - 💪 _**MAINTAINED**_ > It's actively being worked on, maintained, and comes along several [Extensions](https://github.com/genaray/Arch.Extended)! 
@@ -91,15 +91,16 @@ Arch has some extensions that add more features and tools. Among them for exampl
 
 In the recorded single-threaded SIMD test with 100,000 entities, Arch's chunk loop measured **10.5 µs**, compared with **10.1 µs for Frent** and **11.2 µs for Friflo**. See the [query comparison](https://arch-ecs.gitbook.io/arch/misc/comparison#iterating-entities) for larger worlds, chunk-size effects and other query APIs.
 
-Arch also leads entity creation and bulk structural changes among the libraries in the [published comparison](https://arch-ecs.gitbook.io/arch/misc/comparison). Read the [benchmark details](https://arch-ecs.gitbook.io/arch/misc/benchmarks) for the measured versions, configurations and reproduction commands.
+Arch also leads entity creation and bulk structural changes among the libraries in the [C# ECS comparison](https://arch-ecs.gitbook.io/arch/misc/comparison). Read the [benchmark details](https://arch-ecs.gitbook.io/arch/misc/benchmarks) for the measured versions, configurations and reproduction commands.
 
-## 📖 [Documentation](https://arch-ecs.gitbook.io/arch)
-Were we able to convince you? If so, let's get started. 
-We have prepared a whole wiki to explain all the important aspects and provide examples. 
-Click here for the [documentation](https://arch-ecs.gitbook.io/arch)!
+## 📖 Documentation
+
+Read the [Arch ECS documentation](https://arch-ecs.gitbook.io/arch) for installation, worlds, entities, component access, query APIs and performance guides.
+
+Coding assistants can read the [Markdown documentation index](https://arch-ecs.gitbook.io/arch/llms.txt) or connect to the [GitBook documentation MCP endpoint](https://arch-ecs.gitbook.io/arch/~gitbook/mcp) to retrieve API guides and examples.
 
 ## 💻 Projects using Arch
-Arch is already used in some projects, for a more detailed look, take a look at the [wiki](https://github.com/genaray/Arch/wiki/Projects-using-Arch)!
+Explore games and tools built with Arch below, or browse [projects using Arch ECS](https://arch-ecs.gitbook.io/arch#projects-using-arch) in the documentation.
 
 ### [Cubetory](https://store.steampowered.com/app/3027060/Cubetory/?l=english)
 Build a huge factory on a tiny island! Resources are scarce and unique - tweak and optimize everything for peak efficiency. Start with simple painted cubes, unlock tons of upgrades, and scale up to complex production chains. No enemies, just satisfying spaghetti.
@@ -118,6 +119,12 @@ Build your defenses and face the tide. Hivetide is a mix of tower defense and re
 Try it out!
 
 ![Ingame screenshot](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5201750/f1f29b89c9d0dc597e48bef3d327fd64ac8ae6f9/header.jpg?t=1793866094)
+
+### [Orbital Parcel Recovery](https://nicholasvilela.itch.io/orbital-parcel-recovery)
+
+A top-down action game by nicholasVilela, built with Arch ECS. Pilot a courier robot across an alien world, retrieve scattered cargo and get it back to the ship. Upgrade the robot between missions.
+
+![Orbital Parcel Recovery cover art](https://img.itch.zone/aW1nLzMzNDIzNzUxLnBuZw==/original/c18i5b.png)
 
 ### [Decentraland Unity Client](https://github.com/decentraland/unity-explorer)
 Unity Explorer is the official desktop client implementation for Decentraland 2.0, allowing users to explore and interact with the Decentraland metaverse using Unity. This desktop client delivers a smoother, more immersive experience compared to the previous web-based version, setting the foundation for Decentraland's future expansion!
