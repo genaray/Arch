@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --background: #15171c;
+  --panel: #1d2027;
+  --text: #f3f1ea;
+  --muted: #b7bac4;
+  --accent: #ffce75;
+  --line: #373b46;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--background);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: #ffe4b2; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+.site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.site-header { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+.wordmark { font-size: 2rem; font-weight: 850; letter-spacing: -.08em; color: var(--text); text-decoration: none; }
+.wordmark span { color: var(--accent); }
+.skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 1; background: var(--background); padding: .5rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4rem, 9vw, 7rem); }
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 30rem;
+  height: 35rem;
+  top: 5rem;
+  right: -17rem;
+  border: 2.5rem solid #ffce7512;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 0 0 2.5rem #ffce7509, 0 0 0 5rem #ffce7505;
+}
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-weight: 650; font-size: .75rem; margin: 0 0 1rem; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
+h1 { max-width: 900px; font-size: clamp(2.7rem, 6.7vw, 5rem); margin: 0 0 1.5rem; }
+h1 span { color: var(--accent); white-space: nowrap; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1.5rem; }
+h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+p { color: var(--muted); max-width: 72ch; }
+.intro { max-width: 690px; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 2rem; }
+.button { display: inline-block; border: 1px solid var(--line); border-radius: .5rem; padding: .7rem 1.15rem; color: var(--text); text-decoration: none; font-weight: 650; }
+.button:hover { border-color: var(--accent); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.primary:hover { background: #ffe4b2; color: var(--background); }
+.install-label { font-size: .8rem; margin-bottom: .4rem; }
+pre { max-width: 100%; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; }
+.install { width: fit-content; padding: .8rem 1.1rem; margin: 0; color: var(--accent); }
+.compatibility { font-size: .8rem; }
+.section { padding-block: 4rem; border-top: 1px solid var(--line); }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+.features p { font-size: .95rem; }
+.features a { font-size: .9rem; }
+.number { color: var(--accent); font-family: ui-monospace, monospace; font-size: .85rem; }
+.performance { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; }
+.performance p:first-child { margin-top: 0; }
+.example { padding: 1.5rem; line-height: 1.8; }
+.closing { padding-bottom: 5rem; }
+.site-footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.site-footer p, .site-footer a { font-size: .8rem; }
+
+@media (max-width: 760px) {
+  .features, .performance { grid-template-columns: 1fr; gap: 1.5rem; }
+  .features { margin-top: 2rem; }
+  .section { padding-block: 3rem; }
+  .site-header nav { gap: .85rem; }
+  .site-header nav a { font-size: .85rem; }
+  .site-footer { align-items: flex-start; flex-direction: column; gap: .5rem; }
+}
+
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-header { flex-direction: column; align-items: flex-start; gap: .5rem; }
+}
