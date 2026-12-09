@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arch — High-performance C# ECS</title>
-  <meta name="description" content="Arch is a high-performance C# ECS for games and simulations, with archetype and chunk storage, fast queries, optional multithreading and a minimal core.">
+  <meta name="theme-color" content="#0f1c3f">
+  <title>Arch - High-performance C# ECS for games and simulations</title>
+  <meta name="description" content="Arch is a high-performance C# ECS with top-tier queries, archetype and chunk storage, efficient memory growth and a bare-minimum core for games and simulations.">
   <link rel="canonical" href="https://genaray.github.io/Arch/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Arch">
-  <meta property="og:title" content="Arch — High-performance C# ECS">
-  <meta property="og:description" content="An archetype and chunk Entity Component System for C#. Fast queries, efficient memory growth and a small core with optional tools.">
+  <meta property="og:title" content="Arch - High-performance C# ECS for games and simulations">
+  <meta property="og:description" content="Top-tier query performance. Efficient memory growth. A bare-minimum C# ECS core with optional systems and tools. Discover Arch and its published benchmarks.">
   <meta property="og:url" content="https://genaray.github.io/Arch/">
   <meta property="og:image" content="https://genaray.github.io/Arch/arch-banner.png">
-  <meta property="og:image:alt" content="Arch ECS banner">
+  <meta property="og:image:alt" content="Arch logo with its illuminated arch and coral-to-orange wordmark on navy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -20,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "Arch",
-    "description": "A high-performance C# ECS with archetype and chunk storage, fast queries and optional multithreading for games and simulations.",
+    "description": "A high-performance C# ECS combining top-tier queries, archetype and chunk storage, efficient memory growth and a bare-minimum core for games and simulations.",
     "url": "https://genaray.github.io/Arch/",
     "codeRepository": "https://github.com/genaray/Arch",
     "programmingLanguage": "C#",
@@ -32,72 +33,103 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="./" aria-label="Arch home">arch<span aria-hidden="true">.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="https://arch-ecs.gitbook.io/arch">Docs</a>
-      <a href="https://arch-ecs.gitbook.io/arch/misc/comparison">Benchmarks</a>
-      <a href="https://github.com/genaray/Arch">GitHub ↗</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="./" aria-label="Arch home">Arch<span>C# ECS</span></a>
+      <nav aria-label="Main navigation">
+        <a href="https://arch-ecs.gitbook.io/arch">Documentation</a>
+        <a href="https://arch-ecs.gitbook.io/arch/getting-started/comparison">Benchmarks</a>
+        <a href="https://github.com/genaray/Arch">GitHub ↗</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Small core. Massive worlds.</p>
-      <h1 id="hero-title">Arch — High-performance <span>C# ECS</span></h1>
-      <p class="intro">An open-source Entity Component System for games, simulations and data-oriented applications. Archetypes and chunks keep your data together. A minimal API keeps you moving.</p>
-      <div class="actions">
-        <a class="button primary" href="https://arch-ecs.gitbook.io/arch/getting-started">Get started →</a>
-        <a class="button" href="https://github.com/genaray/Arch">Explore the source</a>
+      <img class="brand-banner" src="arch-banner.png" alt="Arch: illuminated arch and coral-to-orange wordmark on navy" width="1621" height="500" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="eyebrow">Archetypes. Chunks. Plain C#.</p>
+        <h1 id="hero-title">Arch: a high-performance <span>C# ECS</span></h1>
+        <p class="intro">Top-tier query performance, efficient memory growth and a bare-minimum core. An open-source <strong>Entity Component System for C#</strong>, built for games, simulations and data-oriented applications.</p>
+        <div class="actions">
+          <a class="button primary" href="https://arch-ecs.gitbook.io/arch/getting-started/getting-started">Get started with Arch →</a>
+          <a class="button" href="https://arch-ecs.gitbook.io/arch/getting-started/comparison">Compare C# ECS performance</a>
+        </div>
+        <pre class="install" aria-label="Install Arch from NuGet"><code><span aria-hidden="true">$ </span>dotnet add package Arch</code></pre>
+        <p class="compatibility">.NET Standard 2.1 · .NET 6 · .NET 8 · .NET 10 · Apache 2.0</p>
       </div>
-      <p class="install-label">Install from NuGet</p>
-      <pre class="install"><code>dotnet add package Arch</code></pre>
-      <p class="compatibility">.NET Standard 2.1 / .NET 6 / .NET 8 / .NET 10 · Apache 2.0</p>
     </section>
 
     <section class="section" aria-labelledby="why-title">
-      <p class="eyebrow">Built for the work that matters</p>
-      <h2 id="why-title">Fast queries. Room to grow.</h2>
+      <p class="eyebrow">Why choose Arch?</p>
+      <h2 id="why-title">Leading performance. A small, focused API.</h2>
+      <p class="section-intro">Arch keeps entity storage and processing at the center. Start with ordinary C# components and straightforward queries, then choose the optimizations and tools your project needs.</p>
       <div class="features">
-        <article>
-          <span class="number" aria-hidden="true">01</span>
-          <h3>Dense, configurable storage</h3>
-          <p>Entities with the same components share an archetype. Configurable chunks store component arrays together, grow in steps and release unused capacity with <code>World.TrimExcess()</code>.</p>
-          <a href="https://arch-ecs.gitbook.io/arch/documentation/archetypes-and-chunks">Understand the memory layout →</a>
+        <article class="feature">
+          <h3>Top-tier queries</h3>
+          <p>Among the fastest C# ECS libraries for optimized queries in our published comparison. Choose delegate, inline, chunk, SIMD or parallel queries to fit your workload.</p>
+          <a href="https://arch-ecs.gitbook.io/arch/performance/optimizations/query-techniques">Explore query techniques →</a>
         </article>
-        <article>
-          <span class="number" aria-hidden="true">02</span>
-          <h3>Choose your query style</h3>
-          <p>Start with delegate queries over plain C# components. Use inline queries, direct chunk iteration, SIMD or parallel processing when your workload calls for them.</p>
-          <a href="https://arch-ecs.gitbook.io/arch/documentation/optimizations/query-techniques">Explore query techniques →</a>
+        <article class="feature">
+          <h3>Archetypes and chunks</h3>
+          <p>Keep entities with the same components together in dense storage. Configurable chunks let your world grow in steps and release unused capacity with <code>World.TrimExcess()</code>.</p>
+          <a href="https://arch-ecs.gitbook.io/arch/core-api/archetypes-and-chunks">Understand the memory layout →</a>
         </article>
-        <article>
-          <span class="number" aria-hidden="true">03</span>
+        <article class="feature">
           <h3>A bare-minimum core</h3>
-          <p>Keep entities, components and queries at the center. Add systems, persistence, relationships, source generators and an inspector through optional Arch.Extended packages.</p>
-          <a href="https://github.com/genaray/Arch.Extended">Find the tools you need →</a>
+          <p>A focused core for entities, components and queries. Add systems, persistence, relationships, source generators and an inspector through optional Arch.Extended packages.</p>
+          <a href="https://github.com/genaray/Arch.Extended">Discover Arch.Extended →</a>
+        </article>
+        <article class="feature">
+          <h3>Fast bulk operations</h3>
+          <p>Create, destroy, add or remove components across whole groups of entities. Query-based bulk operations handle structural changes efficiently as your worlds scale.</p>
+          <a href="https://arch-ecs.gitbook.io/arch/performance/optimizations/batch-and-bulk">Work with many entities →</a>
+        </article>
+        <article class="feature">
+          <h3>Parallel processing</h3>
+          <p>Distribute chunks across workers with parallel queries and Arch's allocation-free job scheduler. Use multiple cores when there is enough work to benefit from them.</p>
+          <a href="https://arch-ecs.gitbook.io/arch/performance/optimizations/multithreading">Run queries in parallel →</a>
+        </article>
+        <article class="feature">
+          <h3>Plain C#, your engine</h3>
+          <p>Use struct or class components without a component interface. Integrate Arch with Unity, Godot, MonoGame, Stride or your own .NET application.</p>
+          <a href="https://arch-ecs.gitbook.io/arch/examples-and-engine-integration/platforms">Platforms and integration →</a>
         </article>
       </div>
     </section>
 
-    <section class="section performance" aria-labelledby="performance-title">
-      <div>
-        <p class="eyebrow">Performance you can inspect</p>
-        <h2 id="performance-title">Among the fastest C# ECS libraries.</h2>
-      </div>
-      <div>
-        <p>Arch combines top-tier query performance with efficient memory growth. It is the fastest C# ECS for entity creation and bulk structural changes among the libraries and API paths in our recorded comparison.</p>
-        <p>Compare Arch with Friflo, Frent, DefaultEcs and Svelto.ECS. The results identify the measured versions, query styles and chunk sizes, so you can evaluate the trade-offs for your application.</p>
-        <p><a href="https://arch-ecs.gitbook.io/arch/misc/comparison">Read the C# ECS comparison →</a></p>
-        <a href="https://arch-ecs.gitbook.io/arch/misc/benchmarks">Benchmark setup and reproduction</a>
+    <section class="section" aria-labelledby="performance-title">
+      <p class="eyebrow">Measured. Documented. Reproducible.</p>
+      <h2 id="performance-title">Top-tier C# ECS performance.</h2>
+      <p class="section-intro">Arch is the <strong>fastest C# ECS for entity creation and bulk structural changes among the libraries and API paths in our published comparison</strong>. It pairs that strength with top-tier queries and efficient memory growth.</p>
+      <dl class="metrics">
+        <div>
+          <dt>SIMD query · 100,000 entities</dt>
+          <dd>10.5 <span>µs</span><small>Single thread, default 16 KB chunks</small></dd>
+        </div>
+        <div>
+          <dt>Grow a world · 1,000,000 entities</dt>
+          <dd>25.1 <span>ms</span><small>No memory reserved in advance</small></dd>
+        </div>
+        <div>
+          <dt>Memory allocated during growth</dt>
+          <dd>42 <span>MB</span><small>Same 1,000,000-entity growth test</small></dd>
+        </div>
+      </dl>
+      <p class="benchmark-note">Recorded .NET 8 results using the Arch development build after 3.0.0. The comparison documents the measured versions, APIs, chunk sizes and hardware; the benchmark guide includes reproduction commands.</p>
+      <div class="actions">
+        <a class="button primary" href="https://arch-ecs.gitbook.io/arch/getting-started/comparison">Arch vs Friflo, Frent and more →</a>
+        <a class="button" href="https://arch-ecs.gitbook.io/arch/getting-started/benchmarks">Inspect the benchmark details</a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="start-title">
-      <p class="eyebrow">Ordinary C#. Direct access.</p>
-      <h2 id="start-title">Create a world. Move an entity.</h2>
-      <p>Install Arch in a C# console project, then use this complete <code>Program.cs</code>. Components need no base class or interface.</p>
-      <pre class="example"><code>using Arch.Core;
+      <p class="eyebrow">Simple by design</p>
+      <h2 id="start-title">Your first C# ECS world in a few lines.</h2>
+      <p>Install Arch in a C# console project, then use this complete <code>Program.cs</code>. Create a world, add an entity and update its components directly.</p>
+      <div class="code-panel">
+        <div class="code-heading"><span>Program.cs</span><span>C#</span></div>
+        <pre class="example"><code>using Arch.Core;
 
 using var world = World.Create();
 var player = world.Create(new Position(0, 0), new Velocity(1, 1));
@@ -111,16 +143,28 @@ world.Query(in query, (ref Position position, ref Velocity velocity) =&gt;
 
 public record struct Position(float X, float Y);
 public record struct Velocity(float X, float Y);</code></pre>
-      <p><a href="https://arch-ecs.gitbook.io/arch/getting-started">Follow the complete quickstart →</a></p>
+      </div>
+      <p><a href="https://arch-ecs.gitbook.io/arch/getting-started/getting-started">Follow the complete quickstart →</a></p>
     </section>
 
-    <section class="section closing" aria-labelledby="project-title">
-      <p class="eyebrow">Engine independent. Already in use.</p>
-      <h2 id="project-title">From your first prototype to a living world.</h2>
-      <p>Use Arch in .NET applications or integrate it with Unity, Godot, MonoGame and Stride. Explore projects such as Cubetory, Trailblazers and Orbital Parcel Recovery to see what developers are building.</p>
+    <section class="section" aria-labelledby="project-title">
+      <p class="eyebrow">Built with Arch</p>
+      <h2 id="project-title">Powering games and real-time worlds.</h2>
+      <p>From factory simulation to colony strategy and action games, developers use Arch to build worlds with many moving parts. Explore projects using the same small, extensible ECS core.</p>
+      <ul class="projects">
+        <li><a href="https://arch-ecs.gitbook.io/arch/projects-using-arch/projects-using-arch/cubetory"><strong>Cubetory</strong><span>Factory building and automation</span></a></li>
+        <li><a href="https://arch-ecs.gitbook.io/arch/projects-using-arch/projects-using-arch/skylandkingdoms"><strong>Trailblazers</strong><span>Roguelite colony simulation</span></a></li>
+        <li><a href="https://arch-ecs.gitbook.io/arch/projects-using-arch/projects-using-arch/orbital-parcel-recovery"><strong>Orbital Parcel Recovery</strong><span>Top-down action and exploration</span></a></li>
+      </ul>
+      <p><a href="https://arch-ecs.gitbook.io/arch/projects-using-arch/projects-using-arch">See more projects using Arch →</a></p>
+    </section>
+
+    <section class="section closing" aria-labelledby="ready-title">
+      <h2 id="ready-title">Build your next world with Arch.</h2>
+      <p>Start with the quickstart, explore the API, or join the community. The source, documentation and benchmarks are open.</p>
       <div class="actions">
-        <a class="button" href="https://arch-ecs.gitbook.io/arch/platforms">Platforms and integration</a>
-        <a class="button" href="https://arch-ecs.gitbook.io/arch/projects-using-arch">Projects using Arch</a>
+        <a class="button primary" href="https://arch-ecs.gitbook.io/arch/getting-started/getting-started">Read the quickstart →</a>
+        <a class="button" href="https://github.com/genaray/Arch">Explore Arch on GitHub</a>
       </div>
     </section>
   </main>
@@ -128,7 +172,7 @@ public record struct Velocity(float X, float Y);</code></pre>
   <footer class="wrap site-footer">
     <p>Arch · C# ECS · Apache 2.0</p>
     <nav aria-label="Community links">
-      <a href="https://github.com/genaray/Arch">GitHub</a>
+      <a href="https://arch-ecs.gitbook.io/arch">Documentation</a>
       <a href="https://www.nuget.org/packages/Arch/">NuGet</a>
       <a href="https://discord.gg/htc8tX3NxZ">Discord</a>
       <a href="https://github.com/sponsors/genaray">Sponsor</a>
