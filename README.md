@@ -7,7 +7,7 @@
 
 <a id="arch-ecs"></a>
 
-# Arch — High-performance C# ECS
+# Arch - High-performance C# ECS
 
 Arch is a high-performance C# [Entity Component System](https://www.wikiwand.com/en/Entity_component_system) (ECS) for games, simulations and data-oriented applications. It combines **top-tier query performance, efficient memory growth and a bare-minimum core**, with optional extensions for systems and tooling. This puts it in the same league as C/C++/Rust ECS and makes it a worthy competitor.
 
