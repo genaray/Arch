@@ -1106,4 +1106,74 @@ public partial class WorldTest
             That(copyArchetype.EntityCount, Is.EqualTo(sourceArchetype.EntityCount));
         }
     }
+
+    /// <summary>
+    ///     Creates a <see cref="World"/> whose <see cref="Entity"/>s are spread over several <see cref="Chunk"/>s of two <see cref="Archetype"/>s, with one recycled id
+    ///     and one empty <see cref="Archetype"/> that the copy skips, so the <see cref="Archetype"/> ids of the source and the copy differ.
+    /// </summary>
+    /// <param name="entities">The alive <see cref="Entity"/>s.</param>
+    /// <returns>The created <see cref="World"/>.</returns>
+    private static World CreateCopySource(out List<Entity> entities)
+    {
+        var world = World.Create();
+        world.Destroy(world.Create(new Rotation()));
+
+        entities = new List<Entity> { world.Create(new Transform { X = 0 }) };
+        var count = 4 * world.GetArchetype(entities[0]).EntitiesPerChunk;
+        for (var index = 1; index < count; index++)
+        {
+            entities.Add(index % 2 == 0
+                ? world.Create(new Transform { X = index })
+                : world.Create(new Transform { X = index }, new Rotation { X = index }));
+        }
+
+        world.Destroy(entities[1]);
+        entities.RemoveAt(1);
+        return world;
+    }
+
+    /// <summary>
+    ///     Checks if the <see cref="Entity"/>s of a copied <see cref="World"/> can be accessed in the copy.
+    /// </summary>
+    [Test]
+    public void CopyKeepsEntities()
+    {
+        using var source = CreateCopySource(out var entities);
+        using var copy = source.Copy();
+        That(source.GetArchetype(entities[0]).Count, Is.GreaterThan(0), "The entities should fill more than one chunk, Count is the index of the last used chunk.");
+
+        foreach (var entity in entities)
+        {
+            That(copy.IsAlive(entity), Is.True);
+            That(copy.Get<Transform>(entity).X, Is.EqualTo(source.Get<Transform>(entity).X));
+            That(copy.Has<Rotation>(entity), Is.EqualTo(source.Has<Rotation>(entity)));
+        }
+
+        // Changes to the copy do not affect the source.
+        copy.Destroy(entities[0]);
+        That(copy.IsAlive(entities[0]), Is.False);
+        That(source.IsAlive(entities[0]), Is.True);
+    }
+
+    /// <summary>
+    ///     Checks if new <see cref="Entity"/>s in a copied <see cref="World"/> do not reuse the ids of copied ones,
+    ///     for the recycled id as well as for the new ids after it.
+    /// </summary>
+    [Test]
+    public void CopyDoesNotReuseAliveIds()
+    {
+        using var source = CreateCopySource(out var entities);
+        using var copy = source.Copy();
+
+        var created = new List<Entity>();
+        for (var index = 0; index < entities.Count; index++)
+        {
+            created.Add(copy.Create(new Transform { X = -1 }));
+        }
+
+        var ids = entities.Concat(created).Select(entity => entity.Id).ToList();
+        That(ids.Distinct().Count(), Is.EqualTo(ids.Count));
+        That(entities.Concat(created).All(entity => copy.IsAlive(entity)), Is.True);
+        That(copy.Size, Is.EqualTo(entities.Count * 2));
+    }
 }
