@@ -1,3 +1,4 @@
+using System.Reflection;
 using Arch.Core;
 using Arch.Core.Utils;
 using Schedulers;
@@ -45,6 +46,36 @@ public sealed partial class QueryTest
         var count = 0;
         _world.Query(query, _ => count++);
         That(count, Is.EqualTo(100));
+    }
+
+    [Test]
+    public void SignatureEqualityComparesComponentsWhenHashesCollide()
+    {
+        var a = WithForcedHash(new Signature([typeof(Transform), typeof(Rotation)]), 12345);
+        var b = WithForcedHash(new Signature([typeof(Transform), typeof(Ai)]), 12345);
+
+        That(a.Equals(b), Is.False);
+        That(b.Equals(a), Is.False);
+    }
+
+    [Test]
+    public void QueryDescriptionEqualityComparesSignaturesWhenHashesCollide()
+    {
+        var a = WithForcedHash(new QueryDescription(all: [typeof(Transform)]), 12345);
+        var b = WithForcedHash(new QueryDescription(all: [typeof(Rotation)]), 12345);
+        var matching = WithForcedHash(new QueryDescription(all: [typeof(Transform)]), 12345);
+
+        That(a.Equals(b), Is.False);
+        That(a.Equals(matching), Is.True);
+    }
+
+    private static T WithForcedHash<T>(T value, int hashCode) where T : struct
+    {
+        // Equal cached hashes model a collision without HashCode's per-process seed.
+        object boxed = value;
+        typeof(T).GetField("_hashCode", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(boxed, hashCode);
+        return (T)boxed;
     }
 
     [Test]
