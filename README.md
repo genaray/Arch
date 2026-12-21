@@ -131,6 +131,12 @@ A top-down action game by nicholasVilela, built with Arch ECS. Pilot a courier r
 
 ![Orbital Parcel Recovery cover art](https://img.itch.zone/aW1nLzMzNDIzNzUxLnBuZw==/original/c18i5b.png)
 
+### [Thrive](https://github.com/Revolutionary-Games/Thrive)
+
+An open-source evolution simulator by Revolutionary Games Studio, built with Godot, C# and Arch ECS. Start as a single cell, gather nutrients and evolve new ways to survive as other species adapt alongside yours.
+
+![Thrive gameplay in the Microbe Stage](https://randomthrivefiles.b-cdn.net/screenshots/github_screenshot_1.png)
+
 ### [Decentraland Unity Client](https://github.com/decentraland/unity-explorer)
 Unity Explorer is the official desktop client implementation for Decentraland 2.0, allowing users to explore and interact with the Decentraland metaverse using Unity. This desktop client delivers a smoother, more immersive experience compared to the previous web-based version, setting the foundation for Decentraland's future expansion!
 Try it out!
