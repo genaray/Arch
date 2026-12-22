@@ -54,13 +54,13 @@ jobs:
       fail-fast: false
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
       with:
         persist-credentials: false
 
     # Setting up .net
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v3.4.2
       with:
         dotnet-version: |
           8.0.x
@@ -89,7 +89,7 @@ jobs:
 
     # Upload test results
     - name: Upload dotnet test results
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: test-results-${{ matrix.configuration }}-${{ matrix.define }}
         path: TestResults/**/*.trx
@@ -98,7 +98,7 @@ jobs:
 
     # Upload build output for dlls and nuget
     - name: Upload build output for Unity & NuGet
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: build-output-${{ env.CONFIG }}
         path: |
@@ -123,13 +123,13 @@ jobs:
       GH_REPO: ${{ github.repository }}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
       with:
         persist-credentials: false
 
     # Setting up .net
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v3.4.2
       with:
         dotnet-version: |
           8.0.x
@@ -160,7 +160,7 @@ jobs:
 
     # Upload the results, so the next run can compare against them
     - name: Upload benchmark results
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: benchmark-results
         path: benchmark-results/results/
@@ -179,13 +179,13 @@ jobs:
       DOTNET_NOLOGO: true
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
       with:
         persist-credentials: false
 
     # Arch also targets net10.0, which a build of it needs
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v3.4.2
       with:
         dotnet-version: |
           8.0.x
@@ -216,7 +216,7 @@ jobs:
         { echo "### Memory"; cat comparison-memory.md; echo; echo "### Latency"; cat comparison-latency.md; } >> "$GITHUB_STEP_SUMMARY"
 
     - name: Upload comparison results
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: comparison-results
         path: |
@@ -236,13 +236,13 @@ jobs:
         define: [Default, Events, PureECS]  
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
 
       # Setting up .net
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v3.4.2
         with:
           dotnet-version: |
             8.0.x
@@ -258,7 +258,7 @@ jobs:
 
       # Download build output from build stage
       - name: Download build output
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: build-output-${{ env.CONFIG }}
           path: src/Arch/bin/${{ env.CONFIG }}/
@@ -297,7 +297,7 @@ jobs:
 
       # Uploading artifacts
       - name: Upload NuGet packages (nupkg + snupkg)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: nuget-${{ matrix.define }}
           path: ./nupkg-${{ matrix.define }}/*.*nupkg
@@ -320,7 +320,7 @@ jobs:
 
       # Downloading nugets
       - name: Download NuGet packages for ${{ matrix.define }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: nuget-${{ matrix.define }}
           path: ./nupkg-${{ matrix.define }}
@@ -349,7 +349,7 @@ jobs:
 
       # Creating a github release. 
       - name: Create GitHub Release & Upload Artifacts
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3.1.0
         if: matrix.define == 'Default' && !contains(github.event.inputs.version, 'alpha') && !contains(github.event.inputs.version, 'beta') # Create release once only and skip if its an alpha or beta. 
         with:
           tag_name: v${{ github.event.inputs.version }}
