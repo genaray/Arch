@@ -28,6 +28,9 @@ on:
         required: false
         default: 'no'
       
+permissions:
+  contents: read
+
 jobs:
 
   # Building & Testing
@@ -52,6 +55,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
 
     # Setting up .net
     - name: Setup .NET SDK
@@ -119,6 +124,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
 
     # Setting up .net
     - name: Setup .NET SDK
@@ -173,6 +180,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
 
     # Arch also targets net10.0, which a build of it needs
     - name: Setup .NET SDK
@@ -228,6 +237,8 @@ jobs:
     
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Setting up .net
       - name: Setup .NET SDK
@@ -297,6 +308,9 @@ jobs:
     needs: pack
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_nuget == 'yes'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # the release step creates the v<version> tag and the GitHub release
+      packages: write # dotnet nuget push to GitHub Packages
 
     strategy:
       matrix:
