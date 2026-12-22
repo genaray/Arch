@@ -29,13 +29,15 @@ jobs:
       artifact_name: github-pages-${{ github.run_attempt }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v5.0.0
       - name: Include the existing Arch banner
         run: cp docs/arch-banner.png site/arch-banner.png
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3.0.1
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
@@ -54,6 +56,6 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}

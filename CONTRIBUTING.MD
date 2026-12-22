@@ -51,6 +51,9 @@ I'm again borrowing these from [C#'s Guidelines](https://learn.microsoft.com/en-
 * 2 spaces for indentation rather than tabs
 * You can try running `npm run lint` for style unification
 
+## Changing the GitHub Actions workflows
+The actions the workflows use are recorded in `.github/workflows/actions.lock`, [GitHub's workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles), and every action a workflow uses must be listed in it. When you add or change a `uses:` line, install the extension once with `gh extension install github/gh-actions-lock`, then [run `gh actions-lock`](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) at the repository root and commit the updated lockfile with your change.
+
 ## License
 By contributing, you agree that your contributions will be licensed under its Apache2.0 License.
 
